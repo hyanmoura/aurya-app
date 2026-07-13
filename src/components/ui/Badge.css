@@ -1,0 +1,32 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+}
+
+.badge--default {
+  background-color: var(--color-gold-subtle);
+  color: var(--color-gold-dark);
+}
+
+.badge--dark {
+  background-color: var(--color-black);
+  color: var(--color-text-on-dark);
+}
+
+.badge--outline {
+  background-color: transparent;
+  border: 1px solid var(--color-border-gold);
+  color: var(--color-gold-dark);
+}
+
+.badge--success {
+  background-color: rgba(90, 143, 111, 0.12);
+  color: #5A8F6F;
+}

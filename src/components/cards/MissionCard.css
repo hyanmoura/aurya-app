@@ -1,0 +1,47 @@
+.mission-card {
+  padding: var(--card-padding);
+  animation: fadeInUp 600ms ease 100ms both;
+}
+
+.mission-card__title {
+  margin-bottom: var(--space-lg);
+  font-size: 1.125rem !important;
+}
+
+.mission-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.mission-card__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-base);
+}
+
+.mission-card__check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.mission-card__check--done {
+  transform: scale(1);
+}
+
+.mission-card__task--done {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-text-muted);
+}
+
+.mission-card__reward {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border-light);
+}

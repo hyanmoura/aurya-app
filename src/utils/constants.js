@@ -1,0 +1,13 @@
+export const APP_NAME = 'Aurya'
+export const APP_TAGLINE = 'Saúde & Estética Avançada'
+
+export const ROUTES = {
+  SPLASH: '/',
+  LOGIN: '/login',
+  HOME: '/home',
+  JOURNEY: '/journey',
+  SHOP: '/shop',
+  PROFILE: '/profile',
+}
+
+export const SPLASH_DURATION_MS = 2800

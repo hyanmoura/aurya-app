@@ -1,0 +1,43 @@
+.evolution-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding: var(--space-2xl) var(--card-padding);
+  animation: fadeInUp 600ms ease 350ms both;
+}
+
+.evolution-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+  min-width: 0;
+}
+
+.evolution-card__metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.evolution-card__percentage {
+  font-size: 2.25rem !important;
+  font-weight: 300 !important;
+  color: var(--color-gold-dark) !important;
+  line-height: 1 !important;
+}
+
+.evolution-card__chart {
+  width: 100px;
+  height: 40px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+@media (min-width: 375px) {
+  .evolution-card__chart {
+    width: 120px;
+  }
+}

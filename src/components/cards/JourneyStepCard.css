@@ -1,0 +1,122 @@
+.journey-step {
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.journey-step__timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 16px;
+  padding-top: var(--space-lg);
+}
+
+.journey-step__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  transition: transform var(--transition-base);
+}
+
+.journey-step__dot--completed {
+  background-color: var(--color-gold);
+}
+
+.journey-step__dot--active {
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-gold);
+  box-shadow:
+    0 0 0 3px var(--color-off-white),
+    0 0 0 5px var(--color-gold);
+}
+
+.journey-step__dot--upcoming {
+  background-color: transparent;
+  border: 1px solid var(--color-beige-dark);
+}
+
+.journey-step__line {
+  flex: 1;
+  width: 1px;
+  min-height: 32px;
+  background-color: var(--color-beige);
+  margin: var(--space-sm) 0;
+}
+
+.journey-step__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-lg);
+  background-color: var(--color-off-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-subtle);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.journey-step--last .journey-step__content {
+  margin-bottom: 0;
+}
+
+.journey-step--active .journey-step__content {
+  border-color: var(--color-border-gold);
+  box-shadow: var(--shadow-card);
+}
+
+.journey-step--active .journey-step__title {
+  font-size: 1.375rem !important;
+}
+
+.journey-step--upcoming .journey-step__content {
+  background-color: var(--color-off-white-muted);
+  box-shadow: none;
+  opacity: 0.88;
+}
+
+.journey-step--completed .journey-step__content {
+  background-color: var(--color-off-white);
+}
+
+.journey-step__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.journey-step__title {
+  line-height: 1.25 !important;
+}
+
+.journey-step__date {
+  margin-top: var(--space-xs);
+}
+
+.journey-step__progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.journey-step__progress-bar {
+  height: 2px;
+  background-color: var(--color-border-light);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.journey-step__progress-fill {
+  height: 100%;
+  background-color: var(--color-gold);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}

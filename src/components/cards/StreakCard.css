@@ -1,0 +1,34 @@
+.streak-card {
+  padding: var(--card-padding);
+  animation: fadeInUp 600ms ease 150ms both;
+}
+
+.streak-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.streak-card__emoji {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.streak-card__days {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.streak-card__dot {
+  flex: 1;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border-light);
+  transition: background-color var(--transition-base);
+}
+
+.streak-card__dot--active {
+  background-color: var(--color-gold);
+}

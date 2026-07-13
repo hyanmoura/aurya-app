@@ -1,0 +1,107 @@
+import { useNavigate } from 'react-router-dom'
+import AppLayout from '../../components/layout/AppLayout'
+import Avatar from '../../components/ui/Avatar'
+import Text from '../../components/ui/Text'
+import Heading from '../../components/ui/Heading'
+import Badge from '../../components/ui/Badge'
+import Button from '../../components/ui/Button'
+import { useAuth } from '../../hooks/useAuth'
+import { mockProfileMenu } from '../../services/mockData'
+import { ROUTES } from '../../utils/constants'
+import './Profile.css'
+
+const MENU_ICONS = {
+  user: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M4 20c0-4 3.5-6 8-6s8 2 8 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  ),
+  protocol: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8 12h8M8 16h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  ),
+  history: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  ),
+  settings: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  ),
+  bell: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  ),
+  help: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M9.5 9a2.5 2.5 0 115 0c0 2-2.5 1.5-2.5 4M12 17h.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  ),
+}
+
+export default function Profile() {
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+
+  const handleLogout = () => {
+    logout()
+    navigate(ROUTES.LOGIN)
+  }
+
+  return (
+    <AppLayout>
+      <div className="profile">
+        <div className="profile__hero">
+          <Avatar name={user?.name} size="xl" />
+          <Heading level={2}>{user?.name}</Heading>
+          <Text color="secondary">{user?.email}</Text>
+          <Badge variant="dark">{user?.plan} · Membro desde {user?.memberSince}</Badge>
+        </div>
+
+        <div className="profile__stats">
+          <div className="profile__stat">
+            <Text variant="label">{user?.auryaIndex}</Text>
+            <Text variant="caption" color="muted">Índice Aurya</Text>
+          </div>
+          <div className="profile__stat-divider" />
+          <div className="profile__stat">
+            <Text variant="label">3</Text>
+            <Text variant="caption" color="muted">Protocolos</Text>
+          </div>
+          <div className="profile__stat-divider" />
+          <div className="profile__stat">
+            <Text variant="label">12</Text>
+            <Text variant="caption" color="muted">Experiências</Text>
+          </div>
+        </div>
+
+        <nav className="profile__menu" aria-label="Menu do perfil">
+          {mockProfileMenu.map((item) => (
+            <button key={item.id} type="button" className="profile__menu-item">
+              <span className="profile__menu-icon">{MENU_ICONS[item.icon]}</span>
+              <Text variant="label">{item.label}</Text>
+              <svg className="profile__menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          ))}
+        </nav>
+
+        <div className="profile__logout">
+          <Button variant="ghost" fullWidth onClick={handleLogout} className="profile__logout-btn">
+            Encerrar sessão
+          </Button>
+        </div>
+      </div>
+    </AppLayout>
+  )
+}
