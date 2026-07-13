@@ -146,3 +146,108 @@ export const mockProfileMenu = [
   { id: '5', label: 'Notificações', icon: 'bell' },
   { id: '6', label: 'Ajuda & Suporte', icon: 'help' },
 ]
+
+export const mockChallengesData = {
+  hero: {
+    title: 'Desafios',
+    subtitle: 'Pequenas escolhas constroem grandes transformações.',
+    level: {
+      name: 'Aurora',
+      emoji: '✨',
+      currentXp: 420,
+      maxXp: 600,
+      nextLevel: 'Lúmen',
+    },
+  },
+  weeklyChallenge: {
+    title: 'Semana Glow',
+    subtitle: 'Desafio Principal da Semana',
+    tasks: [
+      { id: '1', label: 'Beber 2L de água', completed: true },
+      { id: '2', label: 'Aplicar protetor solar', completed: true },
+      { id: '3', label: 'Skincare noturno', completed: true },
+      { id: '4', label: 'Dormir antes das 23h', completed: false },
+      { id: '5', label: 'Atividade física', completed: false },
+    ],
+    progress: 60,
+    reward: {
+      xp: 200,
+      points: 100,
+    },
+  },
+  dailyChallenges: [
+    {
+      id: '1',
+      icon: 'hydration',
+      title: 'Hidratação',
+      description: 'Beba 2L de água ao longo do dia',
+      xp: 20,
+      status: 'completed',
+    },
+    {
+      id: '2',
+      icon: 'sun',
+      title: 'Proteção Solar',
+      description: 'Aplique FPS antes de sair',
+      xp: 25,
+      status: 'completed',
+    },
+    {
+      id: '3',
+      icon: 'movement',
+      title: 'Movimento',
+      description: '30 minutos de atividade leve',
+      xp: 30,
+      status: 'active',
+    },
+    {
+      id: '4',
+      icon: 'sleep',
+      title: 'Sono',
+      description: 'Durma antes das 23h',
+      xp: 25,
+      status: 'pending',
+    },
+    {
+      id: '5',
+      icon: 'skincare',
+      title: 'Skincare',
+      description: 'Complete sua rotina noturna',
+      xp: 20,
+      status: 'pending',
+    },
+  ],
+  streak: {
+    totalDays: 12,
+    message: '12 dias consecutivos',
+    weekDays: [
+      { label: 'SEG', status: 'completed' },
+      { label: 'TER', status: 'completed' },
+      { label: 'QUA', status: 'completed' },
+      { label: 'QUI', status: 'current' },
+      { label: 'SEX', status: 'pending' },
+      { label: 'SAB', status: 'pending' },
+      { label: 'DOM', status: 'pending' },
+    ],
+  },
+  achievements: [
+    {
+      id: '1',
+      title: 'Primeira Experiência',
+      description: 'Completou sua primeira jornada Aurya',
+      date: 'Jan 2026',
+    },
+    {
+      id: '2',
+      title: '7 dias consecutivos',
+      description: 'Manteve sua sequência por uma semana',
+      date: 'Mar 2026',
+    },
+    {
+      id: '3',
+      title: 'Rotina Glow',
+      description: 'Finalizou o protocolo de skincare semanal',
+      date: 'Jun 2026',
+    },
+  ],
+}

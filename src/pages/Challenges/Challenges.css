@@ -1,0 +1,30 @@
+.challenges {
+  padding-bottom: var(--space-3xl);
+}
+
+.challenges__section {
+  padding: 0 var(--layout-page-padding);
+  margin-bottom: var(--section-gap);
+}
+
+.challenges__section--last {
+  margin-bottom: var(--space-xl);
+}
+
+.challenges__label {
+  display: block;
+  margin-bottom: var(--space-lg);
+  letter-spacing: 0.12em;
+}
+
+.challenges__daily {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.challenges__achievements {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}

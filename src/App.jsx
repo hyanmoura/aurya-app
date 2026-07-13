@@ -9,6 +9,7 @@ import Home from './pages/Home'
 import Journey from './pages/Journey'
 import Shop from './pages/Shop'
 import Profile from './pages/Profile'
+import Challenges from './pages/Challenges'
 
 export default function App() {
   return (
@@ -59,6 +60,15 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <Profile />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path={ROUTES.CHALLENGES}
+              element={
+                <ProtectedRoute>
+                  <Challenges />
                 </ProtectedRoute>
               }
             />

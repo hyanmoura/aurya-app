@@ -28,6 +28,49 @@
   letter-spacing: 0.12em;
 }
 
+.home__evolution-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-base);
+  padding: var(--space-xl);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.home__evolution-cta:hover {
+  border-color: var(--color-border-gold);
+  transform: translateY(-1px);
+}
+
+.home__evolution-cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.home__evolution-cta-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-gold-subtle);
+  color: var(--color-gold-dark);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.home__evolution-cta:hover .home__evolution-cta-arrow {
+  background-color: var(--color-gold);
+  color: var(--color-text-on-dark);
+}
+
 .home__actions {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

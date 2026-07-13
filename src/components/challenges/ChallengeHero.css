@@ -1,0 +1,57 @@
+.challenge-hero {
+  padding: var(--space-2xl) var(--card-padding);
+}
+
+.challenge-hero__intro {
+  margin-bottom: var(--space-2xl);
+}
+
+.challenge-hero__subtitle {
+  margin-top: var(--space-sm);
+  line-height: 1.6;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.0625rem;
+}
+
+.challenge-hero__level {
+  padding: var(--space-xl);
+  background-color: var(--color-off-white-muted);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+}
+
+.challenge-hero__level-row,
+.challenge-hero__xp-row,
+.challenge-hero__next-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.challenge-hero__level-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.challenge-hero__bar {
+  height: 3px;
+  background-color: var(--color-border-light);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin: var(--space-lg) 0 var(--space-md);
+}
+
+.challenge-hero__bar-fill {
+  height: 100%;
+  background-color: var(--color-gold);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+
+.challenge-hero__hint {
+  display: block;
+}

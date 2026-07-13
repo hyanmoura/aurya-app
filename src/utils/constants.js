@@ -8,6 +8,7 @@ export const ROUTES = {
   JOURNEY: '/journey',
   SHOP: '/shop',
   PROFILE: '/profile',
+  CHALLENGES: '/challenges',
 }
 
 export const SPLASH_DURATION_MS = 2800

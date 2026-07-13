@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import AppLayout from '../../components/layout/AppLayout'
 import WellnessCard from '../../components/cards/WellnessCard'
 import MissionCard from '../../components/cards/MissionCard'
@@ -10,6 +11,7 @@ import Heading from '../../components/ui/Heading'
 import Avatar from '../../components/ui/Avatar'
 import { useAuth } from '../../hooks/useAuth'
 import { mockHomeData } from '../../services/mockData'
+import { ROUTES } from '../../utils/constants'
 import './Home.css'
 
 export default function Home() {
@@ -43,6 +45,23 @@ export default function Home() {
             message={evolutionMessage}
             level={level}
           />
+        </section>
+
+        <section className="home__section">
+          <Link to={ROUTES.CHALLENGES} className="home__evolution-cta aurya-card">
+            <div className="home__evolution-cta-text">
+              <Text variant="overline" color="muted">Sua evolução</Text>
+              <Heading level={4}>Continuar Evolução</Heading>
+              <Text variant="caption" color="secondary">
+                Desafios, sequência e conquistas te aguardam
+              </Text>
+            </div>
+            <span className="home__evolution-cta-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </Link>
         </section>
 
         <section className="home__section">
