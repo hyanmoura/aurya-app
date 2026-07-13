@@ -11,6 +11,11 @@ import { ROUTES } from '../../utils/constants'
 import './Profile.css'
 
 const MENU_ICONS = {
+  club: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7L2 9.4h7.6L12 2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  ),
   user: (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.5" />
@@ -57,6 +62,12 @@ export default function Profile() {
     navigate(ROUTES.LOGIN)
   }
 
+  const handleMenuClick = (item) => {
+    if (item.route) {
+      navigate(item.route)
+    }
+  }
+
   return (
     <AppLayout>
       <div className="profile">
@@ -74,8 +85,8 @@ export default function Profile() {
           </div>
           <div className="profile__stat-divider" />
           <div className="profile__stat">
-            <Text variant="label">3</Text>
-            <Text variant="caption" color="muted">Protocolos</Text>
+            <Text variant="label">{user?.auryaPoints}</Text>
+            <Text variant="caption" color="muted">Pontos Aurya</Text>
           </div>
           <div className="profile__stat-divider" />
           <div className="profile__stat">
@@ -86,7 +97,12 @@ export default function Profile() {
 
         <nav className="profile__menu" aria-label="Menu do perfil">
           {mockProfileMenu.map((item) => (
-            <button key={item.id} type="button" className="profile__menu-item">
+            <button
+              key={item.id}
+              type="button"
+              className="profile__menu-item"
+              onClick={() => handleMenuClick(item)}
+            >
               <span className="profile__menu-icon">{MENU_ICONS[item.icon]}</span>
               <Text variant="label">{item.label}</Text>
               <svg className="profile__menu-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">

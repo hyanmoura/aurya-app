@@ -10,6 +10,7 @@ import Journey from './pages/Journey'
 import Shop from './pages/Shop'
 import Profile from './pages/Profile'
 import Challenges from './pages/Challenges'
+import Club from './pages/Club'
 
 export default function App() {
   return (
@@ -69,6 +70,15 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <Challenges />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path={ROUTES.CLUB}
+              element={
+                <ProtectedRoute>
+                  <Club />
                 </ProtectedRoute>
               }
             />

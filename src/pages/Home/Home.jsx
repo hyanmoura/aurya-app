@@ -11,6 +11,7 @@ import Heading from '../../components/ui/Heading'
 import Avatar from '../../components/ui/Avatar'
 import { useAuth } from '../../hooks/useAuth'
 import { mockHomeData } from '../../services/mockData'
+import { mockClubUser } from '../../services/mockClubData'
 import { ROUTES } from '../../utils/constants'
 import './Home.css'
 
@@ -47,13 +48,28 @@ export default function Home() {
           />
         </section>
 
-        <section className="home__section">
+        <section className="home__section home__section--dual-cta">
           <Link to={ROUTES.CHALLENGES} className="home__evolution-cta aurya-card">
             <div className="home__evolution-cta-text">
               <Text variant="overline" color="muted">Sua evolução</Text>
               <Heading level={4}>Continuar Evolução</Heading>
               <Text variant="caption" color="secondary">
                 Desafios, sequência e conquistas te aguardam
+              </Text>
+            </div>
+            <span className="home__evolution-cta-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </Link>
+
+          <Link to={ROUTES.CLUB} className="home__club-cta aurya-card">
+            <div className="home__club-cta-text">
+              <Text variant="overline" color="gold">Clube Aurya</Text>
+              <Heading level={4}>{mockClubUser.pointsBalance} Pontos</Heading>
+              <Text variant="caption" color="secondary">
+                Benefícios exclusivos para resgate
               </Text>
             </div>
             <span className="home__evolution-cta-arrow" aria-hidden="true">

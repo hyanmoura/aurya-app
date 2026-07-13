@@ -71,6 +71,36 @@
   color: var(--color-text-on-dark);
 }
 
+.home__section--dual-cta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.home__club-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-base);
+  padding: var(--space-xl);
+  text-decoration: none;
+  color: inherit;
+  border-color: var(--color-border-gold);
+  transition:
+    border-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.home__club-cta:hover {
+  transform: translateY(-1px);
+}
+
+.home__club-cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
 .home__actions {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

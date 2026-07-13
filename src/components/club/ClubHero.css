@@ -1,0 +1,15 @@
+.club-hero {
+  padding: var(--space-2xl) var(--card-padding);
+}
+
+.club-hero__intro {
+  margin-bottom: var(--space-2xl);
+}
+
+.club-hero__subtitle {
+  margin-top: var(--space-sm);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}

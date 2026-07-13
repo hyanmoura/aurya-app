@@ -6,6 +6,7 @@ export const mockUser = {
   memberSince: '2024',
   plan: 'Premium',
   auryaIndex: 87,
+  auryaPoints: 340,
 }
 
 export const mockHomeData = {
@@ -139,6 +140,7 @@ export const mockProducts = [
 ]
 
 export const mockProfileMenu = [
+  { id: '0', label: 'Clube Aurya', icon: 'club', route: '/club' },
   { id: '1', label: 'Dados Pessoais', icon: 'user' },
   { id: '2', label: 'Meus Protocolos', icon: 'protocol' },
   { id: '3', label: 'Histórico de Experiências', icon: 'history' },

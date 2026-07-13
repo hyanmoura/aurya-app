@@ -1,0 +1,66 @@
+.dual-progress {
+  padding: var(--card-padding);
+}
+
+.dual-progress__title {
+  margin-bottom: var(--space-xl);
+  font-size: 1.125rem !important;
+}
+
+.dual-progress__grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.dual-progress__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.dual-progress__sublabel {
+  margin-bottom: var(--space-xs);
+}
+
+.dual-progress__level-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin: var(--space-xs) 0;
+}
+
+.dual-progress__points-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-gold-dark);
+  margin: var(--space-xs) 0;
+}
+
+.dual-progress__bar {
+  height: 3px;
+  background-color: var(--color-border-light);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin: var(--space-sm) 0;
+}
+
+.dual-progress__bar-fill {
+  height: 100%;
+  background-color: var(--color-gold);
+  border-radius: var(--radius-full);
+}
+
+.dual-progress__divider {
+  width: 1px;
+  background-color: var(--color-border-light);
+}
+
+.dual-progress__note {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
