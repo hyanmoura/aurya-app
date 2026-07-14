@@ -13,3 +13,11 @@
   font-size: 1.0625rem;
   line-height: 1.55;
 }
+
+.club-hero--compact {
+  padding: var(--space-xl) var(--card-padding);
+}
+
+.club-hero--compact .club-hero__intro {
+  margin-bottom: var(--space-lg);
+}

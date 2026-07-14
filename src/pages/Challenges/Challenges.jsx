@@ -4,27 +4,24 @@ import {
   ChallengeHero,
   ProgressReward,
   ChallengeCard,
-  WeekStreak,
-  AchievementBadge,
 } from '../../components/challenges'
 import Text from '../../components/ui/Text'
-import Heading from '../../components/ui/Heading'
 import { mockChallengesData } from '../../services/mockData'
-import { mockClubUser } from '../../services/mockClubData'
 import { ROUTES } from '../../utils/constants'
 import './Challenges.css'
 
 export default function Challenges() {
-  const { hero, weeklyChallenge, dailyChallenges, streak, achievements } = mockChallengesData
+  const { hero, weeklyChallenge, dailyChallenges } = mockChallengesData
+  const featuredDaily = dailyChallenges.find((c) => c.status !== 'completed') || dailyChallenges[0]
 
   return (
     <AppLayout>
       <div className="challenges">
-        <section className="challenges__section">
+        <section className="challenges__section challenges__section--header">
           <ChallengeHero
             title={hero.title}
-            subtitle={hero.subtitle}
             level={hero.level}
+            compact
           />
         </section>
 
@@ -34,53 +31,26 @@ export default function Challenges() {
             title={weeklyChallenge.title}
             tasks={weeklyChallenge.tasks}
             progress={weeklyChallenge.progress}
-            reward={weeklyChallenge.reward}
+            compact
           />
         </section>
 
-        <section className="challenges__section">
-          <Link to={ROUTES.CLUB} className="challenges__club-link aurya-card">
-            <div>
-              <Text variant="overline" color="gold">Clube Aurya</Text>
-              <Heading level={4}>{mockClubUser.pointsBalance} Pontos disponíveis</Heading>
-              <Text variant="caption" color="secondary">
-                Resgate benefícios exclusivos
-              </Text>
-            </div>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        {featuredDaily && (
+          <section className="challenges__section">
+            <Text variant="overline" color="muted" className="challenges__label">
+              Hoje
+            </Text>
+            <ChallengeCard {...featuredDaily} />
+          </section>
+        )}
+
+        <section className="challenges__section challenges__section--last">
+          <Link to={ROUTES.CLUB} className="challenges__secondary-link">
+            Resgatar pontos no Clube Aurya
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Link>
-        </section>
-
-        <section className="challenges__section">
-          <Text variant="overline" color="muted" className="challenges__label">
-            Desafios Diários
-          </Text>
-          <div className="challenges__daily">
-            {dailyChallenges.map((challenge) => (
-              <ChallengeCard key={challenge.id} {...challenge} />
-            ))}
-          </div>
-        </section>
-
-        <section className="challenges__section">
-          <WeekStreak
-            totalDays={streak.totalDays}
-            message={streak.message}
-            weekDays={streak.weekDays}
-          />
-        </section>
-
-        <section className="challenges__section challenges__section--last">
-          <Text variant="overline" color="muted" className="challenges__label">
-            Conquistas Recentes
-          </Text>
-          <div className="challenges__achievements">
-            {achievements.map((achievement) => (
-              <AchievementBadge key={achievement.id} {...achievement} />
-            ))}
-          </div>
         </section>
       </div>
     </AppLayout>

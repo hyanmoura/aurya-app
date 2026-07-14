@@ -79,3 +79,18 @@
   height: 14px;
   background-color: var(--color-border);
 }
+
+.progress-reward--compact {
+  padding: var(--space-lg) var(--card-padding);
+}
+
+.progress-reward__title--compact {
+  margin-bottom: var(--space-lg) !important;
+  font-size: 1.25rem !important;
+}
+
+.progress-reward__progress--compact {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}

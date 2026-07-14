@@ -55,3 +55,24 @@
 .challenge-hero__hint {
   display: block;
 }
+
+.challenge-hero--compact {
+  padding: var(--space-2xl) var(--layout-page-padding) var(--space-lg);
+}
+
+.challenge-hero--compact h2 {
+  margin-bottom: var(--space-sm);
+}
+
+.challenge-hero__chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.challenge-hero--compact .challenge-hero__level-name {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}

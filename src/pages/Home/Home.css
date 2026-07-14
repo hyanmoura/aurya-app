@@ -6,7 +6,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-2xl) var(--layout-page-padding) var(--space-2xl);
+  padding: var(--space-2xl) var(--layout-page-padding) var(--space-xl);
+}
+
+.home__streak {
+  display: block;
+  margin-top: var(--space-xs);
+  letter-spacing: 0.04em;
 }
 
 .home__section {
@@ -20,102 +26,54 @@
 
 .home__section--last {
   margin-bottom: var(--space-xl);
+  text-align: center;
 }
 
-.home__section-label {
+.home__primary-cta {
   display: block;
-  margin-bottom: var(--space-lg);
-  letter-spacing: 0.12em;
-}
-
-.home__evolution-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-base);
-  padding: var(--space-xl);
   text-decoration: none;
   color: inherit;
-  transition:
-    border-color var(--transition-base),
-    transform var(--transition-base),
-    box-shadow var(--transition-base);
 }
 
-.home__evolution-cta:hover {
-  border-color: var(--color-border-gold);
-  transform: translateY(-1px);
-}
-
-.home__evolution-cta-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
-.home__evolution-cta-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  flex-shrink: 0;
-  border-radius: var(--radius-full);
-  background-color: var(--color-gold-subtle);
-  color: var(--color-gold-dark);
-  transition: background-color var(--transition-base), color var(--transition-base);
-}
-
-.home__evolution-cta:hover .home__evolution-cta-arrow {
-  background-color: var(--color-gold);
-  color: var(--color-text-on-dark);
-}
-
-.home__section--dual-cta {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.home__club-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-base);
-  padding: var(--space-xl);
-  text-decoration: none;
-  color: inherit;
-  border-color: var(--color-border-gold);
+.home__primary-cta .mission-card--compact {
+  margin-bottom: var(--space-md);
   transition:
     border-color var(--transition-base),
     transform var(--transition-base);
 }
 
-.home__club-cta:hover {
+.home__primary-cta:hover .mission-card--compact {
+  border-color: var(--color-border-gold);
   transform: translateY(-1px);
 }
 
-.home__club-cta-text {
-  display: flex;
-  flex-direction: column;
+.home__primary-cta-action {
+  display: inline-flex;
+  align-items: center;
   gap: var(--space-xs);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-gold-dark);
+  letter-spacing: 0.02em;
+  transition: color var(--transition-fast);
 }
 
-.home__actions {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-sm);
+.home__primary-cta:hover .home__primary-cta-action {
+  color: var(--color-gold);
 }
 
-@media (max-width: 374px) {
-  .home__actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-md);
-  }
+.home__secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color var(--transition-fast);
 }
 
-@media (min-width: 375px) and (max-width: 389px) {
-  .home__actions {
-    gap: var(--space-xs);
-  }
+.home__secondary-link:hover {
+  color: var(--color-gold-dark);
 }

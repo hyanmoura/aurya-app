@@ -2,17 +2,34 @@ import './ChallengeHero.css'
 import Text from '../ui/Text'
 import Heading from '../ui/Heading'
 
-export default function ChallengeHero({ title, subtitle, level }) {
+export default function ChallengeHero({ title, subtitle, level, compact = false }) {
   const xpProgress = Math.round((level.currentXp / level.maxXp) * 100)
   const xpRemaining = level.maxXp - level.currentXp
+
+  if (compact) {
+    return (
+      <header className="challenge-hero challenge-hero--compact">
+        <Heading level={2}>{title}</Heading>
+        <div className="challenge-hero__chip">
+          <span className="challenge-hero__level-name">
+            {level.emoji} {level.name}
+          </span>
+          <Text variant="caption" color="muted">·</Text>
+          <Text variant="label">{level.currentXp} XP</Text>
+        </div>
+      </header>
+    )
+  }
 
   return (
     <header className="challenge-hero aurya-card">
       <div className="challenge-hero__intro">
         <Heading level={2}>{title}</Heading>
-        <Text variant="body" color="secondary" className="challenge-hero__subtitle">
-          {subtitle}
-        </Text>
+        {subtitle && (
+          <Text variant="body" color="secondary" className="challenge-hero__subtitle">
+            {subtitle}
+          </Text>
+        )}
       </div>
 
       <div className="challenge-hero__level">

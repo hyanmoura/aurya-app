@@ -113,3 +113,22 @@
   text-align: left;
   line-height: 1.5;
 }
+
+.wellness-card--compact {
+  padding: var(--space-2xl) var(--card-padding) var(--space-xl);
+}
+
+.wellness-card--compact .wellness-card__ring-wrapper {
+  width: 160px;
+  height: 160px;
+  margin-bottom: var(--space-lg);
+}
+
+.wellness-card--compact .wellness-card__score {
+  font-size: 3.5rem;
+}
+
+.wellness-card--compact .wellness-card__message {
+  margin-bottom: 0;
+  font-size: 1.0625rem;
+}

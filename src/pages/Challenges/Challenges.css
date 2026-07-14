@@ -7,8 +7,14 @@
   margin-bottom: var(--section-gap);
 }
 
+.challenges__section--header {
+  padding: 0;
+  margin-bottom: var(--space-lg);
+}
+
 .challenges__section--last {
   margin-bottom: var(--space-xl);
+  text-align: center;
 }
 
 .challenges__label {
@@ -17,35 +23,18 @@
   letter-spacing: 0.12em;
 }
 
-.challenges__club-link {
-  display: flex;
+.challenges__secondary-link {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-base);
-  padding: var(--space-xl);
+  gap: var(--space-xs);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
   text-decoration: none;
-  color: inherit;
-  border-color: var(--color-border-gold);
-  transition: transform var(--transition-base);
+  letter-spacing: 0.02em;
+  transition: color var(--transition-fast);
 }
 
-.challenges__club-link:hover {
-  transform: translateY(-1px);
-}
-
-.challenges__club-link svg {
-  flex-shrink: 0;
+.challenges__secondary-link:hover {
   color: var(--color-gold-dark);
-}
-
-.challenges__daily {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-.challenges__achievements {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
 }

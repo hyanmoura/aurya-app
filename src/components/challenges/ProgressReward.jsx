@@ -27,8 +27,38 @@ export default function ProgressReward({
   tasks = [],
   progress = 0,
   reward,
+  compact = false,
 }) {
   const completedCount = tasks.filter((t) => t.completed).length
+
+  if (compact) {
+    return (
+      <section className="progress-reward progress-reward--compact aurya-card">
+        {subtitle && (
+          <Text variant="overline" color="muted" className="progress-reward__label">
+            {subtitle}
+          </Text>
+        )}
+        <Heading level={3} className="progress-reward__title progress-reward__title--compact">
+          {title}
+        </Heading>
+        <div className="progress-reward__progress progress-reward__progress--compact">
+          <div className="progress-reward__progress-header">
+            <Text variant="caption" color="secondary">
+              {completedCount} de {tasks.length} concluídas
+            </Text>
+            <Badge variant="outline">{progress}%</Badge>
+          </div>
+          <div className="progress-reward__bar">
+            <div
+              className="progress-reward__bar-fill"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section className="progress-reward aurya-card">

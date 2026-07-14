@@ -23,7 +23,27 @@ function TaskCheckbox({ completed, label }) {
   )
 }
 
-export default function MissionCard({ title = 'Missão do Dia', tasks = [], reward }) {
+export default function MissionCard({ title = 'Missão do Dia', tasks = [], reward, compact = false }) {
+  const completedCount = tasks.filter((t) => t.completed).length
+
+  if (compact) {
+    return (
+      <div className="mission-card mission-card--compact aurya-card">
+        <div className="mission-card__compact-row">
+          <div>
+            <Text variant="overline" color="muted">{title}</Text>
+            <Heading level={4} className="mission-card__compact-title">
+              {completedCount} de {tasks.length} concluídas
+            </Heading>
+          </div>
+          {reward != null && (
+            <Text variant="label" color="gold">+{reward} XP</Text>
+          )}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="mission-card aurya-card">
       <Heading level={4} className="mission-card__title">{title}</Heading>

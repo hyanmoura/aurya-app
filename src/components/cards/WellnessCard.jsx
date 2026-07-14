@@ -9,6 +9,7 @@ export default function WellnessCard({
   label = 'Índice Aurya',
   message = 'Sua evolução está excelente.',
   level,
+  compact = false,
 }) {
   const progress = Math.min(Math.max(score, 0), 100)
   const strokeDashoffset = RING_CIRCUMFERENCE - (progress / 100) * RING_CIRCUMFERENCE
@@ -20,7 +21,7 @@ export default function WellnessCard({
   const xpRemaining = level ? level.maxXp - level.currentXp : 0
 
   return (
-    <div className="wellness-card aurya-card">
+    <div className={`wellness-card aurya-card${compact ? ' wellness-card--compact' : ''}`}>
       <Text variant="overline" color="muted" className="wellness-card__label">
         {label}
       </Text>
@@ -53,11 +54,13 @@ export default function WellnessCard({
         </div>
       </div>
 
-      <Text variant="body" color="secondary" className="wellness-card__message">
-        {message}
-      </Text>
+      {message && (
+        <Text variant="body" color="secondary" className="wellness-card__message">
+          {message}
+        </Text>
+      )}
 
-      {level && (
+      {level && !compact && (
         <div className="wellness-card__level">
           <div className="wellness-card__level-header">
             <Text variant="overline" color="muted">Nível Atual</Text>

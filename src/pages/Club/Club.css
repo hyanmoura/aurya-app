@@ -8,7 +8,7 @@
 }
 
 .club__section--last {
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-lg);
 }
 
 .club__label {
@@ -17,59 +17,29 @@
   letter-spacing: 0.12em;
 }
 
-.club__label--partner {
-  margin-bottom: var(--space-sm);
-}
-
-.club__partner-desc {
-  display: block;
-  margin-bottom: var(--space-lg);
-}
-
-.club__earn {
-  padding: var(--card-padding);
-}
-
-.club__earn-title {
-  margin-bottom: var(--space-lg);
-  font-size: 1.125rem !important;
-}
-
-.club__earn-list {
-  margin-bottom: var(--space-lg);
-}
-
-.club__earn-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-gold-dark);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-.club__earn-link:hover {
-  color: var(--color-gold);
-}
-
 .club__rewards-grid {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
 }
 
-.club__history {
-  padding: var(--card-padding);
+.club__footer {
+  padding: var(--space-xl) var(--layout-page-padding) 0;
+  text-align: center;
 }
 
-.club__history-title {
-  margin-bottom: var(--space-lg);
-  font-size: 1.125rem !important;
+.club__secondary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color var(--transition-fast);
 }
 
-.club__history-list {
-  display: flex;
-  flex-direction: column;
+.club__secondary-link:hover {
+  color: var(--color-gold-dark);
 }

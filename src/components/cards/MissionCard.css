@@ -45,3 +45,19 @@
   padding-top: var(--space-lg);
   border-top: 1px solid var(--color-border-light);
 }
+
+.mission-card--compact {
+  padding: var(--space-lg) var(--card-padding);
+}
+
+.mission-card__compact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-base);
+}
+
+.mission-card__compact-title {
+  margin-top: var(--space-xs);
+  font-size: 1.125rem !important;
+}

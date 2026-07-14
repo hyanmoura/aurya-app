@@ -2,10 +2,6 @@ import { Link } from 'react-router-dom'
 import AppLayout from '../../components/layout/AppLayout'
 import WellnessCard from '../../components/cards/WellnessCard'
 import MissionCard from '../../components/cards/MissionCard'
-import StreakCard from '../../components/cards/StreakCard'
-import ExperienceCard from '../../components/cards/ExperienceCard'
-import EvolutionCard from '../../components/cards/EvolutionCard'
-import QuickActionButton from '../../components/common/QuickActionButton'
 import Text from '../../components/ui/Text'
 import Heading from '../../components/ui/Heading'
 import Avatar from '../../components/ui/Avatar'
@@ -20,12 +16,8 @@ export default function Home() {
   const {
     auryaIndex,
     evolutionMessage,
-    level,
     dailyMission,
     streak,
-    nextExperience,
-    skinEvolution,
-    quickActions,
   } = mockHomeData
 
   return (
@@ -35,6 +27,9 @@ export default function Home() {
           <div>
             <Text variant="overline" color="muted">Bom dia</Text>
             <Heading level={2}>{user?.name?.split(' ')[0] || 'Visitante'}</Heading>
+            <Text variant="caption" color="gold" className="home__streak">
+              {streak.days} dias de sequência
+            </Text>
           </div>
           <Avatar name={user?.name} size="md" />
         </header>
@@ -44,79 +39,33 @@ export default function Home() {
             score={auryaIndex}
             label="Índice Aurya"
             message={evolutionMessage}
-            level={level}
-          />
-        </section>
-
-        <section className="home__section home__section--dual-cta">
-          <Link to={ROUTES.CHALLENGES} className="home__evolution-cta aurya-card">
-            <div className="home__evolution-cta-text">
-              <Text variant="overline" color="muted">Sua evolução</Text>
-              <Heading level={4}>Continuar Evolução</Heading>
-              <Text variant="caption" color="secondary">
-                Desafios, sequência e conquistas te aguardam
-              </Text>
-            </div>
-            <span className="home__evolution-cta-arrow" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-          </Link>
-
-          <Link to={ROUTES.CLUB} className="home__club-cta aurya-card">
-            <div className="home__club-cta-text">
-              <Text variant="overline" color="gold">Clube Aurya</Text>
-              <Heading level={4}>{mockClubUser.pointsBalance} Pontos</Heading>
-              <Text variant="caption" color="secondary">
-                Benefícios exclusivos para resgate
-              </Text>
-            </div>
-            <span className="home__evolution-cta-arrow" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </span>
-          </Link>
-        </section>
-
-        <section className="home__section">
-          <MissionCard
-            tasks={dailyMission.tasks}
-            reward={dailyMission.reward}
+            compact
           />
         </section>
 
         <section className="home__section">
-          <StreakCard days={streak.days} message={streak.message} />
-        </section>
-
-        <section className="home__section">
-          <ExperienceCard experience={nextExperience} />
-        </section>
-
-        <section className="home__section">
-          <Text variant="overline" color="muted" className="home__section-label">
-            Acesso rápido
-          </Text>
-          <div className="home__actions">
-            {quickActions.map((action) => (
-              <QuickActionButton
-                key={action.id}
-                label={action.label}
-                icon={action.icon}
-              />
-            ))}
-          </div>
+          <Link to={ROUTES.CHALLENGES} className="home__primary-cta">
+            <MissionCard
+              tasks={dailyMission.tasks}
+              reward={dailyMission.reward}
+              compact
+            />
+            <span className="home__primary-cta-action">
+              Continuar Evolução
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </Link>
         </section>
 
         <section className="home__section home__section--last">
-          <EvolutionCard
-            title={skinEvolution.title}
-            percentage={skinEvolution.percentage}
-            since={skinEvolution.since}
-            chartData={skinEvolution.chartData}
-          />
+          <Link to={ROUTES.CLUB} className="home__secondary-link">
+            {mockClubUser.pointsBalance} pontos · Clube Aurya
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
         </section>
       </div>
     </AppLayout>
