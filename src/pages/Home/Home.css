@@ -20,6 +20,10 @@
   margin-bottom: var(--space-lg);
 }
 
+.home__section--constancy {
+  margin-bottom: var(--space-xl);
+}
+
 .home__section--mission {
   margin-bottom: var(--space-lg);
 }

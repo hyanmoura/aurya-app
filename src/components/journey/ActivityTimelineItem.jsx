@@ -23,7 +23,7 @@ const TYPE_ICONS = {
   ),
   streak: (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 22c-4-2-7-5-7-10 0-4 3-6 5-8 1 2 2 3 2 5 0-3 2-5 4-6 2 3 3 5 3 9 0 5-3 8-7 10z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
   daily_check_in: (

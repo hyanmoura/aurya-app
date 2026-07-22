@@ -9,6 +9,7 @@ import Text from '../../components/ui/Text'
 import Heading from '../../components/ui/Heading'
 import { mockChallengesData } from '../../services/mockData'
 import useProgress from '../../hooks/useProgress'
+import useUserProfile from '../../hooks/useUserProfile'
 import { ROUTES } from '../../utils/constants'
 import './Challenges.css'
 
@@ -32,7 +33,9 @@ export default function Challenges() {
     dailyMissions,
     lastReward,
     getDailyChallengeStatus,
+    recordStreakMilestones,
   } = useProgress()
+  const { recordStreakActivity } = useUserProfile()
 
   const heroLevel = {
     ...hero.level,
@@ -47,7 +50,13 @@ export default function Challenges() {
 
   const handleComplete = () => {
     if (!nextPendingMission) return
-    completeMission(nextPendingMission.id)
+    const result = completeMission(nextPendingMission.id)
+    if (!result.success) return
+
+    const streakResult = recordStreakActivity()
+    if (streakResult?.newMilestones?.length) {
+      recordStreakMilestones(streakResult.newMilestones)
+    }
   }
 
   return (

@@ -6,6 +6,7 @@ import Text from '../../components/ui/Text'
 import Heading from '../../components/ui/Heading'
 import '../../components/ui/Button.css'
 import useProgress from '../../hooks/useProgress'
+import useUserProfile from '../../hooks/useUserProfile'
 import { filterActivityHistory } from '../../utils/activityHistory'
 import { ROUTES } from '../../utils/constants'
 import './Journey.css'
@@ -22,11 +23,11 @@ export default function Journey() {
   const {
     xp,
     level,
-    currentStreak,
     completedTodayCount,
     dailyMissions,
     activityHistory,
   } = useProgress()
+  const { streak } = useUserProfile()
 
   const filteredHistory = useMemo(
     () => filterActivityHistory(activityHistory, activeFilter),
@@ -50,7 +51,7 @@ export default function Journey() {
             levelName={level.name}
             levelEmoji={level.emoji}
             xp={xp}
-            streak={currentStreak}
+            streak={streak.currentStreak}
             completedMissions={completedTodayCount}
             totalMissions={dailyMissions.length}
           />

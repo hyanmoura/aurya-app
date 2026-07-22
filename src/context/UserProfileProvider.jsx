@@ -7,6 +7,11 @@ import {
   saveStoredProfile,
 } from '../services/profileStorage'
 import {
+  applyStreakActivity,
+  extractStreakFromProfile,
+  mergeStreakIntoProfile,
+} from '../services/streakService'
+import {
   calculateAuryaIndex,
   calculateDailyIndex,
   calculateUpdatedAuryaIndex,
@@ -53,9 +58,12 @@ function buildCheckInRecord(current, answers) {
     (entry) => entry.date === today && entry.source === 'daily_check_in',
   )
 
+  const streakResult = applyStreakActivity(extractStreakFromProfile(current), today)
+
   return {
     checkIn,
-    profile: {
+    streakResult,
+    profile: mergeStreakIntoProfile({
       ...current,
       auryaIndex: resultingIndex,
       lastCheckInDate: today,
@@ -72,7 +80,7 @@ function buildCheckInRecord(current, answers) {
           },
         ],
       updatedAt: now,
-    },
+    }, streakResult.streak),
   }
 }
 
@@ -149,21 +157,42 @@ export function UserProfileProvider({ children }) {
     return profile.dailyCheckIns[profile.dailyCheckIns.length - 1]
   }, [profile.dailyCheckIns])
 
+  const recordStreakActivity = useCallback(() => {
+    const today = getLocalDateString()
+    let result = null
+
+    setProfile((current) => {
+      const streakResult = applyStreakActivity(extractStreakFromProfile(current), today)
+      if (!streakResult.increased) return current
+
+      result = streakResult
+      return mergeStreakIntoProfile({
+        ...current,
+        updatedAt: new Date().toISOString(),
+      }, streakResult.streak)
+    })
+
+    return result
+  }, [])
+
   const completeDailyCheckIn = useCallback((answers) => {
-    let checkIn = null
+    let payload = null
 
     setProfile((current) => {
       const built = buildCheckInRecord(current, answers)
       if (!built) return current
-      checkIn = built.checkIn
+      payload = built
       return built.profile
     })
 
-    return checkIn
+    return payload
   }, [])
+
+  const streak = useMemo(() => extractStreakFromProfile(profile), [profile])
 
   const value = useMemo(() => ({
     profile,
+    streak,
     onboardingCompleted: profile.onboardingCompleted,
     updateProfile,
     setName,
@@ -173,8 +202,10 @@ export function UserProfileProvider({ children }) {
     hasCompletedTodayCheckIn,
     getLatestCheckIn,
     completeDailyCheckIn,
+    recordStreakActivity,
   }), [
     profile,
+    streak,
     updateProfile,
     setName,
     toggleEvolutionArea,
@@ -183,6 +214,7 @@ export function UserProfileProvider({ children }) {
     hasCompletedTodayCheckIn,
     getLatestCheckIn,
     completeDailyCheckIn,
+    recordStreakActivity,
   ])
 
   return (

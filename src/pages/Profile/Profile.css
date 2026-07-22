@@ -14,12 +14,45 @@
 .profile__stats {
   display: flex;
   align-items: center;
-  margin: 0 var(--layout-page-padding) var(--section-gap);
+  margin: 0 var(--layout-page-padding) var(--space-lg);
   padding: var(--space-xl);
   background-color: var(--color-off-white);
   border: 1px solid var(--color-border);
   border-radius: var(--card-radius);
   box-shadow: var(--shadow-card);
+}
+
+.profile__constancy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin: 0 var(--layout-page-padding) var(--section-gap);
+  padding: var(--space-xl);
+}
+
+.profile__constancy-lead {
+  font-family: var(--font-display);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.profile__constancy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.profile__constancy-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.profile__constancy-item--wide {
+  grid-column: 1 / -1;
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border-light);
 }
 
 .profile__stat {

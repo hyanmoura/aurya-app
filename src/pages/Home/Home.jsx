@@ -1,8 +1,10 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import AppLayout from '../../components/layout/AppLayout'
 import WellnessCard from '../../components/cards/WellnessCard'
 import MissionCard from '../../components/cards/MissionCard'
 import CheckInCard from '../../components/home/CheckInCard'
+import ConstancyCard from '../../components/home/ConstancyCard'
 import Text from '../../components/ui/Text'
 import Heading from '../../components/ui/Heading'
 import Avatar from '../../components/ui/Avatar'
@@ -19,10 +21,10 @@ export default function Home() {
   const { user } = useAuth()
   const {
     profile,
+    streak,
     hasCompletedTodayCheckIn,
     getLatestCheckIn,
   } = useUserProfile()
-  const { streak } = mockHomeData
 
   const displayName = profile.onboardingCompleted
     ? getFirstName(profile.name)
@@ -41,19 +43,35 @@ export default function Home() {
     nextPendingMission,
   } = useProgress()
 
+  const prevStreakRef = useRef(streak.currentStreak)
+  const [animateStreak, setAnimateStreak] = useState(false)
+
+  useEffect(() => {
+    if (streak.currentStreak > prevStreakRef.current) {
+      setAnimateStreak(true)
+      prevStreakRef.current = streak.currentStreak
+    }
+  }, [streak.currentStreak])
+
   return (
     <AppLayout>
       <div className="home motion-stagger">
         <header className="home__greeting">
           <div>
-            <Text variant="overline" color="muted">{greeting}</Text>
+            <Text variant="overline" color="muted">{greeting},</Text>
             <Heading level={2}>{displayName}</Heading>
-            <Text variant="caption" color="gold" className="home__streak">
-              {streak.days} dias cuidando de você
-            </Text>
           </div>
           <Avatar name={profile.name || user?.name} size="md" />
         </header>
+
+        <section className="home__section home__section--constancy">
+          <ConstancyCard
+            currentStreak={streak.currentStreak}
+            bestStreak={streak.bestStreak}
+            lastActivityDate={streak.lastActivityDate}
+            animateIncrease={animateStreak}
+          />
+        </section>
 
         <section className="home__section home__section--mission">
           <MissionCard

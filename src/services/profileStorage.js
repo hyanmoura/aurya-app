@@ -1,4 +1,9 @@
 import { getLocalDateString } from '../utils/dateUtils'
+import {
+  createEmptyStreakState,
+  extractStreakFromProfile,
+  reconcileStreakOnLoad,
+} from './streakService'
 
 export const PROFILE_STORAGE_KEY = 'aurya_profile_v1'
 
@@ -22,6 +27,7 @@ export function createEmptyProfile() {
     lastCheckInDate: null,
     dailyCheckIns: [],
     auryaIndexHistory: [],
+    ...createEmptyStreakState(),
   }
 }
 
@@ -134,6 +140,7 @@ export function loadStoredProfile() {
       lastCheckInDate: typeof parsed.lastCheckInDate === 'string' ? parsed.lastCheckInDate : null,
       dailyCheckIns: normalizeDailyCheckIns(parsed.dailyCheckIns),
       auryaIndexHistory: normalizeIndexHistory(parsed.auryaIndexHistory),
+      ...reconcileStreakOnLoad(extractStreakFromProfile(parsed)),
     }
 
     profile.auryaIndexHistory = backfillOnboardingHistory(profile)

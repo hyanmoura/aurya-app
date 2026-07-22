@@ -21,6 +21,30 @@ export function createMissionEvent(missionId, template) {
   }
 }
 
+export function createStreakMilestoneEvent(days) {
+  const titles = {
+    1: 'Primeiro dia',
+    3: '3 dias de constância',
+    7: '7 dias de constância',
+    14: '14 dias de constância',
+    30: '30 dias de constância',
+    50: '50 dias de constância',
+    100: '100 dias de constância',
+  }
+
+  return {
+    id: `streak-milestone-${days}`,
+    type: ACTIVITY_TYPES.STREAK,
+    sourceId: String(days),
+    title: titles[days] ?? `${days} dias de constância`,
+    description: 'Sua presença diária está construindo algo duradouro.',
+    xp: 0,
+    points: 0,
+    createdAt: new Date().toISOString(),
+    metadata: { streakDays: days },
+  }
+}
+
 export function createCheckInEvent(checkIn) {
   return {
     id: checkIn.id,

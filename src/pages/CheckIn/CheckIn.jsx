@@ -31,7 +31,7 @@ export default function CheckIn() {
     hasCompletedTodayCheckIn,
     completeDailyCheckIn,
   } = useUserProfile()
-  const { recordCheckInActivity } = useProgress()
+  const { recordCheckInActivity, recordStreakMilestones } = useProgress()
 
   const alreadyCompleted = hasCompletedTodayCheckIn()
   const [answers, setAnswers] = useState(EMPTY_ANSWERS)
@@ -46,11 +46,12 @@ export default function CheckIn() {
   const handleSubmit = () => {
     if (!canSubmit || alreadyCompleted) return
 
-    const checkIn = completeDailyCheckIn(answers)
-    if (!checkIn) return
+    const payload = completeDailyCheckIn(answers)
+    if (!payload) return
 
-    recordCheckInActivity(checkIn)
-    setResult(checkIn)
+    recordCheckInActivity(payload.checkIn)
+    recordStreakMilestones(payload.streakResult.newMilestones)
+    setResult(payload.checkIn)
   }
 
   if (alreadyCompleted && !result) {

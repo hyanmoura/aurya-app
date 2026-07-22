@@ -3,7 +3,6 @@ import { ProgressContext } from './progressContext'
 import {
   mockChallengesData,
   mockUser,
-  mockHomeData,
   dailyMissionRewardTiers,
 } from '../services/mockData'
 import {
@@ -15,6 +14,7 @@ import {
   appendUniqueEvents,
   createCheckInEvent,
   createMissionEvent,
+  createStreakMilestoneEvent,
   detectLevelUp,
   detectNewRewardUnlocks,
   getUnlockableRewardIds,
@@ -25,7 +25,6 @@ const BASE_XP = mockChallengesData.hero.level.currentXp
 const BASE_POINTS = mockUser.auryaPoints
 const DAILY_CHALLENGE_TEMPLATES = mockChallengesData.dailyChallenges
 const REWARDS_CATALOG = [...mockPartnerRewards, ...mockFeaturedRewards]
-const CURRENT_STREAK = mockHomeData.streak.days
 
 function buildInitialDailyMissions() {
   return DAILY_CHALLENGE_TEMPLATES.map((challenge) => ({
@@ -165,6 +164,19 @@ export function ProgressProvider({ children }) {
     return true
   }, [])
 
+  const recordStreakMilestones = useCallback((milestones) => {
+    if (!milestones?.length) return false
+
+    const events = milestones.map(createStreakMilestoneEvent)
+
+    setProgress((current) => ({
+      ...current,
+      activityHistory: appendUniqueEvents(current.activityHistory, events),
+    }))
+
+    return true
+  }, [])
+
   const level = useMemo(() => getLevelFromXp(progress.xp), [progress.xp])
 
   const dailyMissionTasks = useMemo(
@@ -210,7 +222,6 @@ export function ProgressProvider({ children }) {
     auryaPoints: progress.auryaPoints,
     dailyMissions: progress.dailyMissions,
     activityHistory: progress.activityHistory,
-    currentStreak: CURRENT_STREAK,
     level,
     dailyMissionTasks,
     completedTodayCount,
@@ -219,6 +230,7 @@ export function ProgressProvider({ children }) {
     lastReward,
     completeMission,
     recordCheckInActivity,
+    recordStreakMilestones,
     getDailyChallengeStatus,
     getDailyChallenges,
     rewardTiers: dailyMissionRewardTiers,
@@ -235,6 +247,7 @@ export function ProgressProvider({ children }) {
     lastReward,
     completeMission,
     recordCheckInActivity,
+    recordStreakMilestones,
     getDailyChallengeStatus,
     getDailyChallenges,
   ])

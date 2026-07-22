@@ -7,6 +7,9 @@ import Badge from '../../components/ui/Badge'
 import Button from '../../components/ui/Button'
 import { useAuth } from '../../hooks/useAuth'
 import useProgress from '../../hooks/useProgress'
+import useUserProfile from '../../hooks/useUserProfile'
+import { getStreakHumanized } from '../../services/streakService'
+import { formatDisplayDate } from '../../utils/dateUtils'
 import { mockProfileMenu } from '../../services/mockData'
 import { ROUTES } from '../../utils/constants'
 import './Profile.css'
@@ -32,7 +35,7 @@ const MENU_ICONS = {
   history: (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   ),
   settings: (
@@ -57,7 +60,14 @@ const MENU_ICONS = {
 export default function Profile() {
   const { user, logout } = useAuth()
   const { xp, auryaPoints } = useProgress()
+  const { profile, streak } = useUserProfile()
   const navigate = useNavigate()
+
+  const displayIndex = profile.auryaIndex ?? user?.auryaIndex
+  const humanizedStreak = getStreakHumanized(streak.currentStreak)
+  const firstActivityLabel = streak.firstActivityDate
+    ? formatDisplayDate(streak.firstActivityDate)
+    : 'Ainda não registrado'
 
   const handleLogout = () => {
     logout()
@@ -82,7 +92,7 @@ export default function Profile() {
 
         <div className="profile__stats">
           <div className="profile__stat">
-            <Text variant="label">{user?.auryaIndex}</Text>
+            <Text variant="label">{displayIndex}</Text>
             <Text variant="caption" color="muted">Índice Aurya</Text>
           </div>
           <div className="profile__stat-divider" />
@@ -96,6 +106,33 @@ export default function Profile() {
             <Text variant="caption" color="muted">Pontos Aurya</Text>
           </div>
         </div>
+
+        <section className="profile__constancy aurya-card" aria-label="Constância">
+          <Text variant="overline" color="muted">Constância</Text>
+          {humanizedStreak && (
+            <Text variant="body" color="secondary" className="profile__constancy-lead">
+              {humanizedStreak}
+            </Text>
+          )}
+          <div className="profile__constancy-grid">
+            <div className="profile__constancy-item">
+              <Text variant="label">{streak.currentStreak}</Text>
+              <Text variant="caption" color="muted">Sequência atual</Text>
+            </div>
+            <div className="profile__constancy-item">
+              <Text variant="label">{streak.bestStreak}</Text>
+              <Text variant="caption" color="muted">Maior sequência</Text>
+            </div>
+            <div className="profile__constancy-item">
+              <Text variant="label">{streak.totalDaysRegistered}</Text>
+              <Text variant="caption" color="muted">Dias registrados</Text>
+            </div>
+            <div className="profile__constancy-item profile__constancy-item--wide">
+              <Text variant="label">{firstActivityLabel}</Text>
+              <Text variant="caption" color="muted">Primeiro registro</Text>
+            </div>
+          </div>
+        </section>
 
         <nav className="profile__menu" aria-label="Menu do perfil">
           {mockProfileMenu.map((item) => (

@@ -25,7 +25,7 @@ export default function JourneySummary({
         </div>
         <div className="journey-summary__stat">
           <Text variant="label">{streak}</Text>
-          <Text variant="caption" color="muted">Sequência</Text>
+          <Text variant="caption" color="muted">Constância</Text>
         </div>
         <div className="journey-summary__stat">
           <Text variant="label">{completedMissions}/{totalMissions}</Text>

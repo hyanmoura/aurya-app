@@ -1,0 +1,90 @@
+.constancy-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-3xl) var(--space-xl) var(--space-2xl);
+}
+
+.constancy-card__value {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 20vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-text-primary);
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.constancy-card__value--pulse {
+  animation: constancyPulse 220ms var(--motion-ease);
+}
+
+@keyframes constancyPulse {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+    filter: brightness(1.06);
+    text-shadow: 0 0 24px rgba(196, 162, 101, 0.35);
+  }
+
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.constancy-card__label {
+  margin-top: var(--space-sm);
+  letter-spacing: 0.14em;
+}
+
+.constancy-card__break-title {
+  margin-top: var(--space-md);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.constancy-card__message {
+  margin-top: var(--space-lg);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-style: italic;
+  line-height: 1.55;
+  max-width: 28ch;
+}
+
+.constancy-card__submessage {
+  margin-top: var(--space-sm);
+  line-height: 1.45;
+  max-width: 26ch;
+}
+
+.constancy-card__quote {
+  margin-top: var(--space-md);
+  line-height: 1.45;
+  max-width: 30ch;
+  font-style: italic;
+}
+
+.constancy-card__best {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border-light);
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constancy-card__value--pulse {
+    animation: none;
+  }
+}
