@@ -157,7 +157,7 @@ export default function Onboarding() {
                   <button
                     key={area.id}
                     type="button"
-                    className={`onboarding__area${selected ? ' onboarding__area--selected' : ''}`}
+                    className={`aurya-selectable aurya-selectable--area${selected ? ' aurya-selectable--selected' : ''}`}
                     aria-pressed={selected}
                     onClick={() => toggleEvolutionArea(area.id)}
                   >
@@ -201,7 +201,7 @@ export default function Onboarding() {
                         <button
                           key={value}
                           type="button"
-                          className={`onboarding__scale-btn${selected ? ' onboarding__scale-btn--selected' : ''}`}
+                          className={`aurya-selectable aurya-selectable--scale${selected ? ' aurya-selectable--selected' : ''}`}
                           aria-pressed={selected}
                           aria-label={`${value} — ${SCALE_LABELS[value] ?? value}`}
                           onClick={() => setAssessmentValue(item.key, value)}
@@ -233,12 +233,15 @@ export default function Onboarding() {
 
         {step === STEPS.RESULT && previewIndex != null && (
           <section className="onboarding__step onboarding__step--result">
-            <Text variant="overline" color="muted" className="onboarding__result-label">
-              Seu primeiro Índice Aurya
+            <Text className="onboarding__emotional">
+              Toda grande transformação começa com um primeiro passo.
             </Text>
             <p className="onboarding__index" aria-live="polite">
               {previewIndex}
             </p>
+            <Text variant="overline" color="muted" className="onboarding__result-label">
+              Seu primeiro Índice Aurya
+            </Text>
             <Text className="onboarding__index-message">
               {getIndexMessage(previewIndex)}
             </Text>

@@ -24,8 +24,13 @@
   justify-content: center;
   gap: 4px;
   color: var(--color-text-muted);
-  transition: color var(--motion-duration) var(--motion-ease);
+  transition: color var(--motion-duration-hover) var(--motion-ease),
+    transform var(--motion-duration-hover) var(--motion-ease);
   text-decoration: none;
+}
+
+.bottom-nav__item:active {
+  transform: scale(0.97);
 }
 
 .bottom-nav__item--active {

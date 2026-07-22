@@ -1,5 +1,6 @@
 @import './reset.css';
 @import './motion.css';
+@import './interactive.css';
 
 :root {
   /* Colors */
@@ -36,15 +37,15 @@
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Spacing */
+  /* Spacing — 8 · 16 · 24 · 32 · 48 */
   --space-xs: 4px;
   --space-sm: 8px;
-  --space-md: 12px;
+  --space-md: 16px;
   --space-base: 16px;
-  --space-lg: 20px;
+  --space-lg: 24px;
   --space-xl: 24px;
   --space-2xl: 32px;
-  --space-3xl: 40px;
+  --space-3xl: 48px;
   --space-4xl: 48px;
 
   /* Radius */
@@ -61,7 +62,7 @@
   --layout-page-padding: 24px;
 
   /* Motion */
-  --transition-fast: 150ms ease;
+  --transition-fast: 120ms ease;
   --transition-base: 250ms ease;
   --transition-slow: 400ms ease;
 }
@@ -146,9 +147,9 @@ body {
   border-radius: var(--card-radius);
   box-shadow: var(--shadow-card);
   transition:
-    transform var(--motion-duration-fast) var(--motion-ease),
-    box-shadow var(--motion-duration-fast) var(--motion-ease),
-    border-color var(--motion-duration-fast) var(--motion-ease);
+    transform var(--motion-duration-hover) var(--motion-ease),
+    box-shadow var(--motion-duration-hover) var(--motion-ease),
+    border-color var(--motion-duration-hover) var(--motion-ease);
 }
 
 @media (hover: hover) and (pointer: fine) {

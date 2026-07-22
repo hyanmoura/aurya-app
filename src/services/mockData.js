@@ -169,7 +169,7 @@ export const mockChallengesData = {
   },
   weeklyChallenge: {
     title: 'Semana Glow',
-    subtitle: 'Desafio Principal da Semana',
+    subtitle: 'Sua semana de cuidado',
     tasks: [
       { id: '1', label: 'Beber 2L de água', completed: true },
       { id: '2', label: 'Aplicar protetor solar', completed: true },

@@ -154,6 +154,6 @@ export const mockPointsHistory = [
 
 export const mockClubHero = {
   title: 'Clube Aurya',
-  subtitle: 'Benefícios exclusivos para quem evolui com a Aurya.',
+  subtitle: 'Um espaço reservado para quem evolui com presença e constância.',
   memberLabel: 'Membro Aurora',
 }

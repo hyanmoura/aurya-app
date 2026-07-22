@@ -21,16 +21,25 @@
   border-radius: var(--radius-md);
   font-size: 0.9375rem;
   color: var(--color-text-primary);
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    border-color var(--motion-duration-hover) var(--motion-ease),
+    box-shadow var(--motion-duration-hover) var(--motion-ease),
+    background-color var(--motion-duration-hover) var(--motion-ease);
 }
 
 .input-group__field::placeholder {
   color: var(--color-text-muted);
+  opacity: 0.75;
+}
+
+.input-group__field:hover:not(:focus) {
+  border-color: var(--color-border-gold);
 }
 
 .input-group__field:focus {
   outline: none;
   border-color: var(--color-gold);
+  background-color: var(--color-off-white);
   box-shadow: 0 0 0 3px var(--color-gold-subtle);
 }
 

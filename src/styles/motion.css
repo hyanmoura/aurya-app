@@ -1,6 +1,9 @@
 :root {
-  --motion-duration-fast: 220ms;
-  --motion-duration: 260ms;
+  --motion-duration-hover: 120ms;
+  --motion-duration-select: 180ms;
+  --motion-duration-page: 250ms;
+  --motion-duration-fast: var(--motion-duration-hover);
+  --motion-duration: var(--motion-duration-page);
   --motion-duration-progress: 800ms;
   --motion-duration-index: 900ms;
   --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -10,7 +13,7 @@
 /* Page transitions */
 .page-transition {
   min-height: 100%;
-  animation: pageEnter var(--motion-duration) var(--motion-ease) both;
+  animation: pageEnter var(--motion-duration-page) var(--motion-ease) both;
 }
 
 @keyframes pageEnter {
@@ -37,7 +40,7 @@
 }
 
 .motion-stagger > * {
-  animation: motionEnter var(--motion-duration) var(--motion-ease) both;
+  animation: motionEnter var(--motion-duration-page) var(--motion-ease) both;
 }
 
 .motion-stagger > *:nth-child(1) { animation-delay: 0ms; }
@@ -50,7 +53,7 @@
 .motion-stagger > *:nth-child(8) { animation-delay: 420ms; }
 
 .motion-stagger-grid > * {
-  animation: motionEnter var(--motion-duration) var(--motion-ease) both;
+  animation: motionEnter var(--motion-duration-page) var(--motion-ease) both;
 }
 
 .motion-stagger-grid > *:nth-child(1) { animation-delay: 0ms; }

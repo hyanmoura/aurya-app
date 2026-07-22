@@ -112,38 +112,6 @@
   gap: var(--space-sm);
 }
 
-.onboarding__area {
-  width: 100%;
-  padding: var(--space-lg) var(--space-xl);
-  text-align: left;
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--color-text-primary);
-  background-color: var(--color-off-white-muted);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-ease),
-    background-color var(--motion-duration-fast) var(--motion-ease),
-    box-shadow var(--motion-duration-fast) var(--motion-ease);
-}
-
-.onboarding__area:hover {
-  border-color: var(--color-border-gold);
-}
-
-.onboarding__area:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--color-gold-subtle);
-}
-
-.onboarding__area--selected {
-  border-color: var(--color-border-gold);
-  background-color: var(--color-gold-subtle);
-}
-
 .onboarding__step--assessment {
   gap: var(--space-lg);
 }
@@ -176,42 +144,6 @@
   gap: var(--space-xs);
 }
 
-.onboarding__scale-btn {
-  aspect-ratio: 1;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  background-color: var(--color-off-white-muted);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-ease),
-    background-color var(--motion-duration-fast) var(--motion-ease),
-    color var(--motion-duration-fast) var(--motion-ease);
-}
-
-.onboarding__scale-btn:hover {
-  border-color: var(--color-border-gold);
-  color: var(--color-text-primary);
-}
-
-.onboarding__scale-btn:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--color-gold-subtle);
-}
-
-.onboarding__scale-btn--selected {
-  border-color: var(--color-border-gold);
-  background-color: var(--color-gold-subtle);
-  color: var(--color-text-primary);
-}
-
 .onboarding__scale-labels {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -234,6 +166,15 @@
   padding-top: var(--space-3xl);
   text-align: center;
   align-items: center;
+}
+
+.onboarding__emotional {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.5;
+  max-width: 28ch;
+  color: var(--color-text-secondary);
 }
 
 .onboarding__result-label {

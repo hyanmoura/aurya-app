@@ -19,8 +19,15 @@
 
 .challenges__label {
   display: block;
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-sm);
   letter-spacing: 0.12em;
+}
+
+.challenges__motivation {
+  display: block;
+  margin-bottom: var(--space-lg);
+  letter-spacing: 0.02em;
+  line-height: 1.45;
 }
 
 .challenges__secondary-link {

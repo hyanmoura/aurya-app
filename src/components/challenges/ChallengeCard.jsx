@@ -78,7 +78,7 @@ export default function ChallengeCard({
 
         {showConfirmation && (
           <Text variant="caption" color="gold" className="challenge-card__confirmation" role="status">
-            Recompensa registrada · +{confirmationXp} XP · +{confirmationPoints} Pontos
+            Recompensa registrada · +{confirmationXp} XP · +{confirmationPoints} pontos
           </Text>
         )}
 
@@ -93,7 +93,7 @@ export default function ChallengeCard({
               className="challenge-card__complete btn btn--primary btn--sm btn--full"
               onClick={onComplete}
             >
-              Concluir missão
+              Concluir passo
             </button>
           )}
         </div>

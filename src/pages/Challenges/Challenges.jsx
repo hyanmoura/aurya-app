@@ -12,6 +12,14 @@ import useProgress from '../../hooks/useProgress'
 import { ROUTES } from '../../utils/constants'
 import './Challenges.css'
 
+function getDailyMotivation(completed, total) {
+  const remaining = total - completed
+  if (remaining === 0) return 'Sua evolução de hoje está completa.'
+  if (remaining === 1) return 'Falta pouco para completar sua semana.'
+  if (completed >= 3) return 'Você está construindo constância real.'
+  return 'Cada passo conta na sua jornada.'
+}
+
 export default function Challenges() {
   const { hero, weeklyChallenge } = mockChallengesData
   const {
@@ -20,6 +28,8 @@ export default function Challenges() {
     completeMission,
     nextPendingMission,
     allDailyMissionsComplete,
+    completedTodayCount,
+    dailyMissions,
     lastReward,
     getDailyChallengeStatus,
   } = useProgress()
@@ -32,6 +42,8 @@ export default function Challenges() {
     maxXp: level.maxXp,
     nextLevel: level.nextLevel,
   }
+
+  const dailyMotivation = getDailyMotivation(completedTodayCount, dailyMissions.length)
 
   const handleComplete = () => {
     if (!nextPendingMission) return
@@ -63,12 +75,15 @@ export default function Challenges() {
           <Text variant="overline" color="muted" className="challenges__label">
             Hoje
           </Text>
+          <Text variant="caption" color="gold" className="challenges__motivation">
+            {dailyMotivation}
+          </Text>
 
           {allDailyMissionsComplete ? (
             <div className="challenges__day-complete aurya-card">
-              <Heading level={4}>Sua evolução de hoje está completa.</Heading>
+              <Heading level={4}>Mais um dia de evolução concluído.</Heading>
               <Text variant="caption" color="secondary">
-                Todas as missões diárias foram concluídas.
+                Volte amanhã para novos passos.
               </Text>
             </div>
           ) : nextPendingMission && (
@@ -85,7 +100,7 @@ export default function Challenges() {
 
         <section className="challenges__section challenges__section--last">
           <Link to={ROUTES.CLUB} className="challenges__secondary-link">
-            Resgatar pontos no Clube Aurya
+            Viver experiências no Clube Aurya
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

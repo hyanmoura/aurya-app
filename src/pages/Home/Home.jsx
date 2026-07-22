@@ -49,11 +49,29 @@ export default function Home() {
             <Text variant="overline" color="muted">{greeting}</Text>
             <Heading level={2}>{displayName}</Heading>
             <Text variant="caption" color="gold" className="home__streak">
-              {streak.days} dias de sequência
+              {streak.days} dias cuidando de você
             </Text>
           </div>
           <Avatar name={profile.name || user?.name} size="md" />
         </header>
+
+        <section className="home__section home__section--mission">
+          <MissionCard
+            tasks={dailyMissionTasks}
+            reward={nextPendingMission?.xp}
+            primary
+            ctaTo={ROUTES.CHALLENGES}
+            ctaLabel="Continuar minha evolução"
+          />
+        </section>
+
+        <section className="home__section home__section--checkin">
+          <CheckInCard
+            completed={checkInCompleted}
+            auryaIndex={auryaIndex}
+            latestCheckIn={latestCheckIn}
+          />
+        </section>
 
         <section className="home__section home__section--index">
           <WellnessCard
@@ -67,27 +85,15 @@ export default function Home() {
           />
         </section>
 
-        <section className="home__section home__section--checkin">
-          <CheckInCard
-            completed={checkInCompleted}
-            auryaIndex={auryaIndex}
-            latestCheckIn={latestCheckIn}
-          />
-        </section>
-
-        <section className="home__section home__section--mission">
-          <MissionCard
-            tasks={dailyMissionTasks}
-            reward={nextPendingMission?.xp}
-            primary
-            ctaTo={ROUTES.CHALLENGES}
-            ctaLabel="Continuar evolução"
-          />
-        </section>
-
-        <section className="home__section home__section--last">
+        <section className="home__section home__section--links">
           <Link to={ROUTES.CLUB} className="home__secondary-link">
             {auryaPoints} pontos · Clube Aurya
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+          <Link to={ROUTES.SHOP} className="home__secondary-link">
+            Explorar a Loja
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

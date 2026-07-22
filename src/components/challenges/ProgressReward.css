@@ -96,3 +96,10 @@
   padding-bottom: 0;
   border-bottom: none;
 }
+
+.progress-reward__motivation {
+  display: block;
+  margin-top: var(--space-md);
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}

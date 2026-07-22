@@ -27,8 +27,8 @@ function TaskCheckbox({ completed, label }) {
 
 function getHookMessage(remaining) {
   if (remaining === 0) return 'Sua evolução de hoje está completa.'
-  if (remaining === 1) return 'Falta apenas 1 missão para concluir seu dia.'
-  return `Faltam ${remaining} missões para concluir seu dia.`
+  if (remaining === 1) return 'Falta apenas um passo para concluir seu dia.'
+  return `Faltam ${remaining} passos para concluir seu dia.`
 }
 
 function getNextAction(nextTask, allComplete) {
@@ -44,7 +44,7 @@ export default function MissionCard({
   compact = false,
   primary = false,
   ctaTo,
-  ctaLabel = 'Continuar evolução',
+  ctaLabel = 'Continuar minha evolução',
 }) {
   const completedCount = tasks.filter((t) => t.completed).length
   const remaining = tasks.length - completedCount

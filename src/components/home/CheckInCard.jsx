@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import Text from '../ui/Text'
 import Heading from '../ui/Heading'
@@ -5,7 +6,7 @@ import { getIndexDeltaLabel } from '../../utils/auryaIndex'
 import { ROUTES } from '../../utils/constants'
 import './CheckInCard.css'
 
-export default function CheckInCard({
+function CheckInCard({
   completed,
   auryaIndex,
   latestCheckIn,
@@ -16,9 +17,9 @@ export default function CheckInCard({
     <article className="check-in-card aurya-card">
       {completed ? (
         <>
-          <Text variant="overline" color="muted">Check-in concluído</Text>
+          <Text variant="overline" color="muted">Momento registrado</Text>
           <Heading level={4} className="check-in-card__title">
-            Seu momento de hoje já foi registrado.
+            Seu dia já foi acolhido.
           </Heading>
           {auryaIndex != null && (
             <div className="check-in-card__stats">
@@ -35,18 +36,20 @@ export default function CheckInCard({
         </>
       ) : (
         <>
-          <Text variant="overline" color="muted">Check-in diário</Text>
+          <Text variant="overline" color="muted">Seu momento</Text>
           <Heading level={4} className="check-in-card__title">
             Como você está hoje?
           </Heading>
           <Text variant="body" color="secondary" className="check-in-card__text">
-            Faça seu check-in e acompanhe seu Índice Aurya.
+            Reserve um minuto para você e acompanhe sua evolução.
           </Text>
           <Link to={ROUTES.CHECK_IN} className="check-in-card__cta btn btn--outline btn--sm">
-            Fazer check-in
+            Reservar um minuto
           </Link>
         </>
       )}
     </article>
   )
 }
+
+export default memo(CheckInCard)

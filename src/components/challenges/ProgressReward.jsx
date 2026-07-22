@@ -35,6 +35,14 @@ function ProgressBar({ progress }) {
   )
 }
 
+function getWeeklyMotivation(completed, total) {
+  const remaining = total - completed
+  if (remaining === 0) return 'Sua semana está completa. Que presença.'
+  if (remaining === 1) return 'Falta pouco para completar sua semana.'
+  if (completed >= 3) return 'Você está construindo uma semana consistente.'
+  return 'Pequenos passos, todos os dias.'
+}
+
 export default function ProgressReward({
   subtitle,
   title,
@@ -44,6 +52,7 @@ export default function ProgressReward({
   compact = false,
 }) {
   const completedCount = tasks.filter((t) => t.completed).length
+  const motivation = getWeeklyMotivation(completedCount, tasks.length)
 
   if (compact) {
     return (
@@ -64,6 +73,9 @@ export default function ProgressReward({
             <Badge variant="outline">{progress}%</Badge>
           </div>
           <ProgressBar progress={progress} />
+          <Text variant="caption" color="gold" className="progress-reward__motivation">
+            {motivation}
+          </Text>
         </div>
       </section>
     )

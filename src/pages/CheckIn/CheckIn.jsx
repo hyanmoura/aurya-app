@@ -124,7 +124,7 @@ export default function CheckIn() {
         <header className="check-in__header">
           <Heading level={2}>Como você está hoje?</Heading>
           <Text color="secondary">
-            Um momento breve para registrar como você se sente.
+            Reserve um minuto para você. Cinco reflexões rápidas, sem pressa.
           </Text>
         </header>
 
@@ -139,7 +139,7 @@ export default function CheckIn() {
                     <button
                       key={value}
                       type="button"
-                      className={`check-in__scale-btn${selected ? ' check-in__scale-btn--selected' : ''}`}
+                      className={`aurya-selectable aurya-selectable--scale${selected ? ' aurya-selectable--selected' : ''}`}
                       aria-pressed={selected}
                       aria-label={`${value} — ${CHECK_IN_SCALE_LABELS[value] ?? value}`}
                       onClick={() => handleAnswer(item.key, value)}
@@ -165,7 +165,7 @@ export default function CheckIn() {
           disabled={!canSubmit}
           onClick={handleSubmit}
         >
-          Concluir check-in
+          Concluir meu momento
         </Button>
       </div>
     </div>

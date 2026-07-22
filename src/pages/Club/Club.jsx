@@ -53,7 +53,7 @@ export default function Club() {
 
         <footer className="club__footer">
           <Link to={ROUTES.CHALLENGES} className="club__secondary-link">
-            Ganhe pontos nos Desafios
+            Ganhe pontos evoluindo nos Desafios
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

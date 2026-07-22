@@ -61,7 +61,7 @@ export default function Journey() {
                 <button
                   key={filter.id}
                   type="button"
-                  className={`journey__filter${activeFilter === filter.id ? ' journey__filter--active' : ''}`}
+                  className={`aurya-selectable aurya-selectable--chip${activeFilter === filter.id ? ' aurya-selectable--selected' : ''}`}
                   onClick={() => setActiveFilter(filter.id)}
                 >
                   {filter.label}

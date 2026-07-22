@@ -1,19 +1,19 @@
 export const CHECK_IN_QUESTIONS = [
   {
     key: 'sleep',
-    question: 'Como foi a qualidade do seu sono?',
+    question: 'Como você dormiu esta noite?',
   },
   {
     key: 'hydration',
-    question: 'Como está sua hidratação hoje?',
+    question: 'Hoje você conseguiu cuidar da sua hidratação?',
   },
   {
     key: 'energy',
-    question: 'Como está sua disposição?',
+    question: 'Como está sua energia neste momento?',
   },
   {
     key: 'selfCare',
-    question: 'Quanto espaço você reservou para cuidar de si?',
+    question: 'Você reservou um tempo só para si hoje?',
   },
   {
     key: 'confidence',
