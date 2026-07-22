@@ -6,6 +6,7 @@ import Heading from '../../components/ui/Heading'
 import Badge from '../../components/ui/Badge'
 import Button from '../../components/ui/Button'
 import { useAuth } from '../../hooks/useAuth'
+import useProgress from '../../hooks/useProgress'
 import { mockProfileMenu } from '../../services/mockData'
 import { ROUTES } from '../../utils/constants'
 import './Profile.css'
@@ -55,6 +56,7 @@ const MENU_ICONS = {
 
 export default function Profile() {
   const { user, logout } = useAuth()
+  const { xp, auryaPoints } = useProgress()
   const navigate = useNavigate()
 
   const handleLogout = () => {
@@ -70,7 +72,7 @@ export default function Profile() {
 
   return (
     <AppLayout>
-      <div className="profile">
+      <div className="profile motion-stagger">
         <div className="profile__hero">
           <Avatar name={user?.name} size="xl" />
           <Heading level={2}>{user?.name}</Heading>
@@ -85,13 +87,13 @@ export default function Profile() {
           </div>
           <div className="profile__stat-divider" />
           <div className="profile__stat">
-            <Text variant="label">{user?.auryaPoints}</Text>
-            <Text variant="caption" color="muted">Pontos Aurya</Text>
+            <Text variant="label">{xp}</Text>
+            <Text variant="caption" color="muted">XP</Text>
           </div>
           <div className="profile__stat-divider" />
           <div className="profile__stat">
-            <Text variant="label">12</Text>
-            <Text variant="caption" color="muted">Experiências</Text>
+            <Text variant="label">{auryaPoints}</Text>
+            <Text variant="caption" color="muted">Pontos Aurya</Text>
           </div>
         </div>
 

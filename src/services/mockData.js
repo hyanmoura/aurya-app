@@ -1,3 +1,9 @@
+export const dailyMissionRewardTiers = {
+  simple: { xp: 10, points: 5 },
+  intermediate: { xp: 20, points: 10 },
+  primary: { xp: 30, points: 15 },
+}
+
 export const mockUser = {
   id: '1',
   name: 'Mariana Silva',
@@ -183,7 +189,9 @@ export const mockChallengesData = {
       icon: 'hydration',
       title: 'Hidratação',
       description: 'Beba 2L de água ao longo do dia',
-      xp: 20,
+      tier: 'simple',
+      xp: dailyMissionRewardTiers.simple.xp,
+      points: dailyMissionRewardTiers.simple.points,
       status: 'completed',
     },
     {
@@ -191,7 +199,9 @@ export const mockChallengesData = {
       icon: 'sun',
       title: 'Proteção Solar',
       description: 'Aplique FPS antes de sair',
-      xp: 25,
+      tier: 'simple',
+      xp: dailyMissionRewardTiers.simple.xp,
+      points: dailyMissionRewardTiers.simple.points,
       status: 'completed',
     },
     {
@@ -199,15 +209,19 @@ export const mockChallengesData = {
       icon: 'movement',
       title: 'Movimento',
       description: '30 minutos de atividade leve',
-      xp: 30,
-      status: 'active',
+      tier: 'primary',
+      xp: dailyMissionRewardTiers.primary.xp,
+      points: dailyMissionRewardTiers.primary.points,
+      status: 'pending',
     },
     {
       id: '4',
       icon: 'sleep',
       title: 'Sono',
       description: 'Durma antes das 23h',
-      xp: 25,
+      tier: 'intermediate',
+      xp: dailyMissionRewardTiers.intermediate.xp,
+      points: dailyMissionRewardTiers.intermediate.points,
       status: 'pending',
     },
     {
@@ -215,7 +229,9 @@ export const mockChallengesData = {
       icon: 'skincare',
       title: 'Skincare',
       description: 'Complete sua rotina noturna',
-      xp: 20,
+      tier: 'intermediate',
+      xp: dailyMissionRewardTiers.intermediate.xp,
+      points: dailyMissionRewardTiers.intermediate.points,
       status: 'pending',
     },
   ],

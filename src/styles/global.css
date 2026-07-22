@@ -1,4 +1,5 @@
 @import './reset.css';
+@import './motion.css';
 
 :root {
   /* Colors */
@@ -144,6 +145,17 @@ body {
   border: 1px solid var(--color-border);
   border-radius: var(--card-radius);
   box-shadow: var(--shadow-card);
+  transition:
+    transform var(--motion-duration-fast) var(--motion-ease),
+    box-shadow var(--motion-duration-fast) var(--motion-ease),
+    border-color var(--motion-duration-fast) var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aurya-card:hover {
+    transform: scale(1.01);
+    box-shadow: var(--shadow-card-hover);
+  }
 }
 
 .aurya-card--muted {

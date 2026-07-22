@@ -9,15 +9,17 @@
   text-align: left;
   box-shadow: var(--shadow-subtle);
   transition:
-    border-color var(--transition-base),
-    transform var(--transition-base),
-    box-shadow var(--transition-base);
+    border-color var(--motion-duration-fast) var(--motion-ease),
+    transform var(--motion-duration-fast) var(--motion-ease),
+    box-shadow var(--motion-duration-fast) var(--motion-ease);
 }
 
-.product-card:hover {
-  border-color: var(--color-border-gold);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-card);
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover {
+    border-color: var(--color-border-gold);
+    transform: scale(1.01);
+    box-shadow: var(--shadow-card-hover);
+  }
 }
 
 .product-card__image {

@@ -23,7 +23,7 @@ export default function Shop() {
         title="Loja"
       />
 
-      <div className="shop">
+      <div className="shop motion-stagger">
         <div className="shop__categories">
           {CATEGORIES.map((cat) => (
             <button
@@ -41,7 +41,7 @@ export default function Shop() {
           {filteredProducts.length} produto{filteredProducts.length !== 1 ? 's' : ''}
         </Text>
 
-        <div className="shop__grid">
+        <div className="shop__grid motion-stagger-grid">
           {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

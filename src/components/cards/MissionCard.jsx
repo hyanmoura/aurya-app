@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom'
 import './MissionCard.css'
+import '../ui/Button.css'
 import Text from '../ui/Text'
 import Heading from '../ui/Heading'
 
@@ -23,8 +25,63 @@ function TaskCheckbox({ completed, label }) {
   )
 }
 
-export default function MissionCard({ title = 'Missão do Dia', tasks = [], reward, compact = false }) {
+function getHookMessage(remaining) {
+  if (remaining === 0) return 'Sua evolução de hoje está completa.'
+  if (remaining === 1) return 'Falta apenas 1 missão para concluir seu dia.'
+  return `Faltam ${remaining} missões para concluir seu dia.`
+}
+
+function getNextAction(nextTask, allComplete) {
+  if (allComplete) return 'Volte amanhã para novas missões.'
+  if (nextTask) return `Próximo passo: ${nextTask.label}`
+  return 'Revise suas conquistas de hoje.'
+}
+
+export default function MissionCard({
+  title = 'Missão do Dia',
+  tasks = [],
+  reward,
+  compact = false,
+  primary = false,
+  ctaTo,
+  ctaLabel = 'Continuar evolução',
+}) {
   const completedCount = tasks.filter((t) => t.completed).length
+  const remaining = tasks.length - completedCount
+  const nextTask = tasks.find((task) => !task.completed)
+  const allComplete = remaining === 0 && tasks.length > 0
+
+  if (primary) {
+    return (
+      <article className="mission-card mission-card--primary aurya-card">
+        <Text variant="overline" color="muted">{title}</Text>
+
+        <Heading level={3} className="mission-card__primary-progress">
+          {completedCount} de {tasks.length} concluídas
+        </Heading>
+
+        {reward != null && !allComplete && (
+          <Text variant="label" color="gold" className="mission-card__reward-badge">
+            +{reward} XP
+          </Text>
+        )}
+
+        <Text variant="caption" color="gold" className="mission-card__hook">
+          {getHookMessage(remaining)}
+        </Text>
+
+        <Text variant="body" color="secondary" className="mission-card__next">
+          {getNextAction(nextTask, allComplete)}
+        </Text>
+
+        {ctaTo && (
+          <Link to={ctaTo} className="mission-card__cta btn btn--primary btn--md btn--full">
+            {allComplete ? 'Ver desafios' : ctaLabel}
+          </Link>
+        )}
+      </article>
+    )
+  }
 
   if (compact) {
     return (

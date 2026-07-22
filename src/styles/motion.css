@@ -1,0 +1,78 @@
+:root {
+  --motion-duration-fast: 220ms;
+  --motion-duration: 260ms;
+  --motion-duration-progress: 800ms;
+  --motion-duration-index: 900ms;
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-card-hover: 0 8px 28px rgba(15, 14, 13, 0.08);
+}
+
+/* Page transitions */
+.page-transition {
+  min-height: 100%;
+  animation: pageEnter var(--motion-duration) var(--motion-ease) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered card entrance */
+@keyframes motionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-stagger > * {
+  animation: motionEnter var(--motion-duration) var(--motion-ease) both;
+}
+
+.motion-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.motion-stagger > *:nth-child(2) { animation-delay: 60ms; }
+.motion-stagger > *:nth-child(3) { animation-delay: 120ms; }
+.motion-stagger > *:nth-child(4) { animation-delay: 180ms; }
+.motion-stagger > *:nth-child(5) { animation-delay: 240ms; }
+.motion-stagger > *:nth-child(6) { animation-delay: 300ms; }
+.motion-stagger > *:nth-child(7) { animation-delay: 360ms; }
+.motion-stagger > *:nth-child(8) { animation-delay: 420ms; }
+
+.motion-stagger-grid > * {
+  animation: motionEnter var(--motion-duration) var(--motion-ease) both;
+}
+
+.motion-stagger-grid > *:nth-child(1) { animation-delay: 0ms; }
+.motion-stagger-grid > *:nth-child(2) { animation-delay: 50ms; }
+.motion-stagger-grid > *:nth-child(3) { animation-delay: 100ms; }
+.motion-stagger-grid > *:nth-child(4) { animation-delay: 150ms; }
+.motion-stagger-grid > *:nth-child(5) { animation-delay: 200ms; }
+.motion-stagger-grid > *:nth-child(6) { animation-delay: 250ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .motion-stagger > *,
+  .motion-stagger-grid > * {
+    animation: none;
+  }
+
+  .aurya-card:hover,
+  .product-card:hover {
+    transform: none;
+  }
+
+  .bottom-nav__item--active .bottom-nav__icon {
+    animation: none;
+  }
+}

@@ -2,6 +2,7 @@ import './ProgressReward.css'
 import Text from '../ui/Text'
 import Heading from '../ui/Heading'
 import Badge from '../ui/Badge'
+import useInViewOnce from '../../hooks/useInViewOnce'
 
 function TaskCheck({ completed, label }) {
   return (
@@ -18,6 +19,19 @@ function TaskCheck({ completed, label }) {
       )}
       <span className="sr-only">{completed ? 'Concluída' : 'Pendente'}: {label}</span>
     </span>
+  )
+}
+
+function ProgressBar({ progress }) {
+  const [barRef, inView] = useInViewOnce()
+
+  return (
+    <div ref={barRef} className="progress-reward__bar">
+      <div
+        className="progress-reward__bar-fill"
+        style={{ width: inView ? `${progress}%` : '0%' }}
+      />
+    </div>
   )
 }
 
@@ -49,12 +63,7 @@ export default function ProgressReward({
             </Text>
             <Badge variant="outline">{progress}%</Badge>
           </div>
-          <div className="progress-reward__bar">
-            <div
-              className="progress-reward__bar-fill"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
+          <ProgressBar progress={progress} />
         </div>
       </section>
     )
@@ -91,12 +100,7 @@ export default function ProgressReward({
           </Text>
           <Badge variant="outline">{progress}%</Badge>
         </div>
-        <div className="progress-reward__bar">
-          <div
-            className="progress-reward__bar-fill"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
+        <ProgressBar progress={progress} />
       </div>
 
       {reward && (

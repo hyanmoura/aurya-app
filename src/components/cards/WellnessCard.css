@@ -4,7 +4,6 @@
   align-items: center;
   padding: var(--space-3xl) var(--card-padding) var(--space-2xl);
   text-align: center;
-  animation: fadeInUp 600ms ease both;
 }
 
 .wellness-card__label {
@@ -36,7 +35,6 @@
   stroke: var(--color-gold);
   stroke-width: 6;
   stroke-linecap: round;
-  transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .wellness-card__score-center {
@@ -131,4 +129,29 @@
 .wellness-card--compact .wellness-card__message {
   margin-bottom: 0;
   font-size: 1.0625rem;
+}
+
+.wellness-card--home {
+  padding: var(--space-lg) var(--card-padding) var(--space-md);
+}
+
+.wellness-card--home .wellness-card__label {
+  margin-bottom: var(--space-sm);
+  letter-spacing: 0.12em;
+}
+
+.wellness-card--home .wellness-card__ring-wrapper {
+  width: 120px;
+  height: 120px;
+  margin-bottom: var(--space-sm);
+}
+
+.wellness-card--home .wellness-card__score {
+  font-size: 2.75rem;
+}
+
+.wellness-card--home .wellness-card__message {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  max-width: 220px;
 }

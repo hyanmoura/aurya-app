@@ -1,5 +1,6 @@
 import './WellnessCard.css'
 import Text from '../ui/Text'
+import useCountUp from '../../hooks/useCountUp'
 
 const RING_RADIUS = 88
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS
@@ -10,8 +11,12 @@ export default function WellnessCard({
   message = 'Sua evolução está excelente.',
   level,
   compact = false,
+  home = false,
+  animate = false,
 }) {
-  const progress = Math.min(Math.max(score, 0), 100)
+  const animatedScore = useCountUp(score, 900, animate)
+  const displayScore = animate ? animatedScore : score
+  const progress = Math.min(Math.max(displayScore, 0), 100)
   const strokeDashoffset = RING_CIRCUMFERENCE - (progress / 100) * RING_CIRCUMFERENCE
 
   const xpProgress = level
@@ -21,7 +26,7 @@ export default function WellnessCard({
   const xpRemaining = level ? level.maxXp - level.currentXp : 0
 
   return (
-    <div className={`wellness-card aurya-card${compact ? ' wellness-card--compact' : ''}`}>
+    <div className={`wellness-card aurya-card${compact ? ' wellness-card--compact' : ''}${home ? ' wellness-card--home' : ''}`}>
       <Text variant="overline" color="muted" className="wellness-card__label">
         {label}
       </Text>
@@ -50,7 +55,7 @@ export default function WellnessCard({
           />
         </svg>
         <div className="wellness-card__score-center">
-          <span className="wellness-card__score">{score}</span>
+          <span className="wellness-card__score">{displayScore}</span>
         </div>
       </div>
 

@@ -1,12 +1,12 @@
 .home {
-  padding-bottom: var(--space-3xl);
+  padding-bottom: var(--space-2xl);
 }
 
 .home__greeting {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-2xl) var(--layout-page-padding) var(--space-xl);
+  padding: var(--space-xl) var(--layout-page-padding) var(--space-lg);
 }
 
 .home__streak {
@@ -17,49 +17,20 @@
 
 .home__section {
   padding: 0 var(--layout-page-padding);
-  margin-bottom: var(--section-gap);
+  margin-bottom: var(--space-xl);
 }
 
-.home__section--hero {
-  margin-bottom: var(--space-3xl);
+.home__section--index {
+  margin-bottom: var(--space-lg);
+}
+
+.home__section--mission {
+  margin-bottom: var(--space-lg);
 }
 
 .home__section--last {
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-lg);
   text-align: center;
-}
-
-.home__primary-cta {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-}
-
-.home__primary-cta .mission-card--compact {
-  margin-bottom: var(--space-md);
-  transition:
-    border-color var(--transition-base),
-    transform var(--transition-base);
-}
-
-.home__primary-cta:hover .mission-card--compact {
-  border-color: var(--color-border-gold);
-  transform: translateY(-1px);
-}
-
-.home__primary-cta-action {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--color-gold-dark);
-  letter-spacing: 0.02em;
-  transition: color var(--transition-fast);
-}
-
-.home__primary-cta:hover .home__primary-cta-action {
-  color: var(--color-gold);
 }
 
 .home__secondary-link {
@@ -71,9 +42,19 @@
   color: var(--color-text-secondary);
   text-decoration: none;
   letter-spacing: 0.02em;
-  transition: color var(--transition-fast);
+  transition: color var(--motion-duration-fast) var(--motion-ease);
 }
 
 .home__secondary-link:hover {
   color: var(--color-gold-dark);
+}
+
+@media (max-width: 374px) {
+  .home__greeting {
+    padding-top: var(--space-lg);
+  }
+
+  .home__section {
+    margin-bottom: var(--space-lg);
+  }
 }

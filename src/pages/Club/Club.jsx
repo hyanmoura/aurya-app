@@ -5,8 +5,8 @@ import {
   RewardCard,
 } from '../../components/club'
 import Text from '../../components/ui/Text'
+import useProgress from '../../hooks/useProgress'
 import {
-  mockClubUser,
   mockClubHero,
   mockPartnerRewards,
   mockFeaturedRewards,
@@ -15,18 +15,18 @@ import { ROUTES } from '../../utils/constants'
 import './Club.css'
 
 export default function Club() {
-  const { pointsBalance } = mockClubUser
+  const { auryaPoints } = useProgress()
   const featuredPartner = mockPartnerRewards[0]
   const featuredRewards = mockFeaturedRewards.slice(0, 2)
 
   return (
     <AppLayout>
-      <div className="club">
+      <div className="club motion-stagger">
         <section className="club__section">
           <ClubHero
             title={mockClubHero.title}
             memberLabel={mockClubHero.memberLabel}
-            pointsBalance={pointsBalance}
+            pointsBalance={auryaPoints}
             compact
           />
         </section>
@@ -44,7 +44,7 @@ export default function Club() {
           <Text variant="overline" color="muted" className="club__label">
             Para resgatar
           </Text>
-          <div className="club__rewards-grid">
+          <div className="club__rewards-grid motion-stagger-grid">
             {featuredRewards.map((reward) => (
               <RewardCard key={reward.id} {...reward} />
             ))}

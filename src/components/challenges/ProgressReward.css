@@ -60,6 +60,8 @@
   height: 100%;
   background-color: var(--color-gold);
   border-radius: var(--radius-full);
+  width: 0;
+  transition: width var(--motion-duration-progress) var(--motion-ease);
 }
 
 .progress-reward__rewards {

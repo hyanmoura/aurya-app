@@ -38,3 +38,12 @@
 .challenges__secondary-link:hover {
   color: var(--color-gold-dark);
 }
+
+.challenges__day-complete {
+  padding: var(--space-xl) var(--card-padding);
+  text-align: center;
+}
+
+.challenges__day-complete h4 {
+  margin-bottom: var(--space-sm);
+}

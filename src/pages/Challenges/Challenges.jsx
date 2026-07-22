@@ -6,21 +6,40 @@ import {
   ChallengeCard,
 } from '../../components/challenges'
 import Text from '../../components/ui/Text'
+import Heading from '../../components/ui/Heading'
 import { mockChallengesData } from '../../services/mockData'
+import useProgress from '../../hooks/useProgress'
 import { ROUTES } from '../../utils/constants'
 import './Challenges.css'
 
 export default function Challenges() {
-  const { hero, weeklyChallenge, dailyChallenges } = mockChallengesData
-  const featuredDaily = dailyChallenges.find((c) => c.status !== 'completed') || dailyChallenges[0]
+  const { hero, weeklyChallenge } = mockChallengesData
+  const {
+    xp,
+    completeMission,
+    nextPendingMission,
+    allDailyMissionsComplete,
+    lastReward,
+    getDailyChallengeStatus,
+  } = useProgress()
+
+  const heroLevel = {
+    ...hero.level,
+    currentXp: xp,
+  }
+
+  const handleComplete = () => {
+    if (!nextPendingMission) return
+    completeMission(nextPendingMission.id)
+  }
 
   return (
     <AppLayout>
-      <div className="challenges">
+      <div className="challenges motion-stagger">
         <section className="challenges__section challenges__section--header">
           <ChallengeHero
             title={hero.title}
-            level={hero.level}
+            level={heroLevel}
             compact
           />
         </section>
@@ -35,14 +54,29 @@ export default function Challenges() {
           />
         </section>
 
-        {featuredDaily && (
-          <section className="challenges__section">
-            <Text variant="overline" color="muted" className="challenges__label">
-              Hoje
-            </Text>
-            <ChallengeCard {...featuredDaily} />
-          </section>
-        )}
+        <section className="challenges__section">
+          <Text variant="overline" color="muted" className="challenges__label">
+            Hoje
+          </Text>
+
+          {allDailyMissionsComplete ? (
+            <div className="challenges__day-complete aurya-card">
+              <Heading level={4}>Sua evolução de hoje está completa.</Heading>
+              <Text variant="caption" color="secondary">
+                Todas as missões diárias foram concluídas.
+              </Text>
+            </div>
+          ) : nextPendingMission && (
+            <ChallengeCard
+              {...nextPendingMission}
+              status={getDailyChallengeStatus(nextPendingMission.id)}
+              onComplete={handleComplete}
+              showConfirmation={lastReward?.missionId === nextPendingMission.id}
+              confirmationXp={lastReward?.xp}
+              confirmationPoints={lastReward?.points}
+            />
+          )}
+        </section>
 
         <section className="challenges__section challenges__section--last">
           <Link to={ROUTES.CLUB} className="challenges__secondary-link">

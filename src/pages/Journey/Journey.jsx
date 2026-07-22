@@ -16,7 +16,7 @@ export default function Journey() {
         title="Jornada"
       />
 
-      <div className="journey">
+      <div className="journey motion-stagger">
         <div className="journey__summary">
           <div className="journey__summary-item">
             <Text variant="overline" color="muted">Fase atual</Text>
@@ -29,7 +29,7 @@ export default function Journey() {
           </div>
         </div>
 
-        <div className="journey__timeline">
+        <div className="journey__timeline motion-stagger-grid">
           {mockJourneySteps.map((step, index) => (
             <JourneyStepCard
               key={step.id}

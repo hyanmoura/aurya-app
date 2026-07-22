@@ -1,3 +1,4 @@
+import '../ui/Button.css'
 import './ChallengeCard.css'
 import Text from '../ui/Text'
 import Heading from '../ui/Heading'
@@ -34,14 +35,12 @@ const ICONS = {
 }
 
 const STATUS_LABELS = {
-  completed: 'Concluído',
-  active: 'Em andamento',
+  completed: 'Concluída',
   pending: 'Pendente',
 }
 
 const STATUS_VARIANTS = {
   completed: 'success',
-  active: 'default',
   pending: 'outline',
 }
 
@@ -50,26 +49,55 @@ export default function ChallengeCard({
   title,
   description,
   xp,
+  points,
   status = 'pending',
-  onClick,
+  onComplete,
+  showConfirmation = false,
+  confirmationXp,
+  confirmationPoints,
 }) {
-  const Tag = onClick ? 'button' : 'article'
+  const isCompleted = status === 'completed'
 
   return (
-    <Tag
-      type={onClick ? 'button' : undefined}
-      className={`challenge-card aurya-card challenge-card--${status}`}
-      onClick={onClick}
-    >
+    <article className={`challenge-card aurya-card challenge-card--${status}`}>
       <span className="challenge-card__icon">{ICONS[icon] || ICONS.hydration}</span>
+
       <div className="challenge-card__content">
         <div className="challenge-card__header">
           <Heading level={4} className="challenge-card__title">{title}</Heading>
-          <Badge variant={STATUS_VARIANTS[status]}>{STATUS_LABELS[status]}</Badge>
+          <Badge variant={STATUS_VARIANTS[status] || 'outline'}>
+            {STATUS_LABELS[status] || 'Pendente'}
+          </Badge>
         </div>
+
         <Text variant="caption" color="secondary">{description}</Text>
-        <Text variant="label" color="gold" className="challenge-card__xp">+{xp} XP</Text>
+
+        <Text variant="label" color="gold" className="challenge-card__xp">
+          +{xp} XP · +{points} Pontos
+        </Text>
+
+        {showConfirmation && (
+          <Text variant="caption" color="gold" className="challenge-card__confirmation" role="status">
+            Recompensa registrada · +{confirmationXp} XP · +{confirmationPoints} Pontos
+          </Text>
+        )}
+
+        <div className="challenge-card__actions">
+          {isCompleted ? (
+            <span className="challenge-card__done btn btn--outline btn--sm btn--full">
+              Concluída
+            </span>
+          ) : (
+            <button
+              type="button"
+              className="challenge-card__complete btn btn--primary btn--sm btn--full"
+              onClick={onComplete}
+            >
+              Concluir missão
+            </button>
+          )}
+        </div>
       </div>
-    </Tag>
+    </article>
   )
 }

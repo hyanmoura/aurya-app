@@ -24,7 +24,7 @@
   justify-content: center;
   gap: 4px;
   color: var(--color-text-muted);
-  transition: color var(--transition-fast);
+  transition: color var(--motion-duration) var(--motion-ease);
   text-decoration: none;
 }
 
@@ -37,12 +37,28 @@
   align-items: center;
   justify-content: center;
   height: 24px;
+  transition: transform var(--motion-duration) var(--motion-ease);
+}
+
+.bottom-nav__item--active .bottom-nav__icon {
+  transform: scale(1.1);
+  animation: navIconActivate var(--motion-duration) var(--motion-ease);
+}
+
+@keyframes navIconActivate {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
 }
 
 .bottom-nav__label {
   font-size: 0.625rem;
   font-weight: 500;
   letter-spacing: 0.04em;
+  transition: color var(--motion-duration) var(--motion-ease), font-weight var(--motion-duration) var(--motion-ease);
 }
 
 .bottom-nav__item--active .bottom-nav__label {

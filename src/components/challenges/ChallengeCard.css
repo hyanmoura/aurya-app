@@ -4,18 +4,14 @@
   padding: var(--space-lg);
   text-align: left;
   width: 100%;
-  transition:
-    border-color var(--transition-base),
-    transform var(--transition-base);
 }
 
-button.challenge-card:hover {
+.challenge-card--pending {
   border-color: var(--color-border-gold);
-  transform: translateY(-1px);
 }
 
-.challenge-card--active {
-  border-color: var(--color-border-gold);
+.challenge-card--completed {
+  opacity: 0.88;
 }
 
 .challenge-card__icon {
@@ -56,4 +52,23 @@ button.challenge-card:hover {
 
 .challenge-card__xp {
   margin-top: var(--space-xs);
+}
+
+.challenge-card__confirmation {
+  margin-top: var(--space-xs);
+  line-height: 1.45;
+}
+
+.challenge-card__actions {
+  margin-top: var(--space-md);
+}
+
+.challenge-card__complete,
+.challenge-card__done {
+  text-decoration: none;
+}
+
+.challenge-card__done {
+  pointer-events: none;
+  opacity: 0.85;
 }
