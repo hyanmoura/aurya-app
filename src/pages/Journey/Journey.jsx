@@ -1,42 +1,104 @@
+import { useState, useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import AppLayout from '../../components/layout/AppLayout'
-import PageHeader from '../../components/layout/PageHeader'
-import JourneyStepCard from '../../components/cards/JourneyStepCard'
+import { ActivityTimelineItem, JourneySummary } from '../../components/journey'
 import Text from '../../components/ui/Text'
-import { mockJourneySteps } from '../../services/mockData'
+import Heading from '../../components/ui/Heading'
+import '../../components/ui/Button.css'
+import useProgress from '../../hooks/useProgress'
+import { filterActivityHistory } from '../../utils/activityHistory'
+import { ROUTES } from '../../utils/constants'
 import './Journey.css'
 
+const FILTERS = [
+  { id: 'all', label: 'Tudo' },
+  { id: 'missions', label: 'Missões' },
+  { id: 'checkins', label: 'Check-ins' },
+  { id: 'achievements', label: 'Conquistas' },
+]
+
 export default function Journey() {
-  const activeStep = mockJourneySteps.find((s) => s.status === 'active')
-  const completedCount = mockJourneySteps.filter((s) => s.status === 'completed').length
+  const [activeFilter, setActiveFilter] = useState('all')
+  const {
+    xp,
+    level,
+    currentStreak,
+    completedTodayCount,
+    dailyMissions,
+    activityHistory,
+  } = useProgress()
+
+  const filteredHistory = useMemo(
+    () => filterActivityHistory(activityHistory, activeFilter),
+    [activityHistory, activeFilter],
+  )
+
+  const hasHistory = activityHistory.length > 0
 
   return (
     <AppLayout>
-      <PageHeader
-        subtitle="Sua evolução"
-        title="Jornada"
-      />
+      <div className="journey">
+        <header className="journey__hero motion-stagger">
+          <Heading level={2}>Sua Jornada</Heading>
+          <Text variant="body" color="secondary" className="journey__subtitle">
+            Cada escolha de cuidado constrói uma nova versão de você.
+          </Text>
+        </header>
 
-      <div className="journey motion-stagger">
-        <div className="journey__summary">
-          <div className="journey__summary-item">
-            <Text variant="overline" color="muted">Fase atual</Text>
-            <Text variant="label">{activeStep?.phase || '—'}</Text>
-          </div>
-          <div className="journey__summary-divider" />
-          <div className="journey__summary-item">
-            <Text variant="overline" color="muted">Etapas concluídas</Text>
-            <Text variant="label">{completedCount} de {mockJourneySteps.length}</Text>
-          </div>
-        </div>
+        <div className="journey__body motion-stagger">
+          <JourneySummary
+            levelName={level.name}
+            levelEmoji={level.emoji}
+            xp={xp}
+            streak={currentStreak}
+            completedMissions={completedTodayCount}
+            totalMissions={dailyMissions.length}
+          />
 
-        <div className="journey__timeline motion-stagger-grid">
-          {mockJourneySteps.map((step, index) => (
-            <JourneyStepCard
-              key={step.id}
-              step={step}
-              isLast={index === mockJourneySteps.length - 1}
-            />
-          ))}
+          {hasHistory && (
+            <div className="journey__filters">
+              {FILTERS.map((filter) => (
+                <button
+                  key={filter.id}
+                  type="button"
+                  className={`journey__filter${activeFilter === filter.id ? ' journey__filter--active' : ''}`}
+                  onClick={() => setActiveFilter(filter.id)}
+                >
+                  {filter.label}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {hasHistory ? (
+            <section className="journey__timeline motion-stagger-grid" aria-label="Histórico de evolução">
+              {filteredHistory.length > 0 ? (
+                filteredHistory.map((event, index) => (
+                  <ActivityTimelineItem
+                    key={event.id}
+                    event={event}
+                    isLast={index === filteredHistory.length - 1}
+                  />
+                ))
+              ) : (
+                <div className="journey__filter-empty aurya-card">
+                  <Text variant="caption" color="secondary">
+                    Nenhum evento nesta categoria.
+                  </Text>
+                </div>
+              )}
+            </section>
+          ) : (
+            <section className="journey__empty aurya-card">
+              <Heading level={4}>Sua evolução começa com a primeira escolha.</Heading>
+              <Text variant="body" color="secondary">
+                Conclua sua primeira missão e acompanhe aqui cada conquista.
+              </Text>
+              <Link to={ROUTES.CHALLENGES} className="journey__empty-cta btn btn--primary btn--md">
+                Ver missões
+              </Link>
+            </section>
+          )}
         </div>
       </div>
     </AppLayout>

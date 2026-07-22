@@ -16,6 +16,7 @@ export default function Challenges() {
   const { hero, weeklyChallenge } = mockChallengesData
   const {
     xp,
+    level,
     completeMission,
     nextPendingMission,
     allDailyMissionsComplete,
@@ -25,7 +26,11 @@ export default function Challenges() {
 
   const heroLevel = {
     ...hero.level,
+    name: level.name,
+    emoji: level.emoji,
     currentXp: xp,
+    maxXp: level.maxXp,
+    nextLevel: level.nextLevel,
   }
 
   const handleComplete = () => {

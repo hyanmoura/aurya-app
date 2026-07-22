@@ -1,9 +1,11 @@
 import { useLocation, Routes, Route, Navigate } from 'react-router-dom'
-import ProtectedRoute, { PublicRoute } from './ProtectedRoute'
+import ProtectedRoute, { OnboardingRoute, PublicRoute } from './ProtectedRoute'
 import { ROUTES } from '../../utils/constants'
 
 import Splash from '../../pages/Splash'
 import Login from '../../pages/Login'
+import Onboarding from '../../pages/Onboarding'
+import CheckIn from '../../pages/CheckIn'
 import Home from '../../pages/Home'
 import Journey from '../../pages/Journey'
 import Shop from '../../pages/Shop'
@@ -25,6 +27,24 @@ export default function AnimatedRoutes() {
             <PublicRoute>
               <Login />
             </PublicRoute>
+          }
+        />
+
+        <Route
+          path={ROUTES.ONBOARDING}
+          element={
+            <OnboardingRoute>
+              <Onboarding />
+            </OnboardingRoute>
+          }
+        />
+
+        <Route
+          path={ROUTES.CHECK_IN}
+          element={
+            <ProtectedRoute>
+              <CheckIn />
+            </ProtectedRoute>
           }
         />
 

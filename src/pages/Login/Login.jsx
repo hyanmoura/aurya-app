@@ -6,6 +6,7 @@ import Input from '../../components/ui/Input'
 import Text from '../../components/ui/Text'
 import Heading from '../../components/ui/Heading'
 import { useAuth } from '../../hooks/useAuth'
+import useUserProfile from '../../hooks/useUserProfile'
 import { mockUser } from '../../services/mockData'
 import { ROUTES } from '../../utils/constants'
 import './Login.css'
@@ -13,6 +14,7 @@ import './Login.css'
 export default function Login() {
   const navigate = useNavigate()
   const { login } = useAuth()
+  const { onboardingCompleted } = useUserProfile()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -23,7 +25,7 @@ export default function Login() {
 
     setTimeout(() => {
       login(mockUser)
-      navigate(ROUTES.HOME)
+      navigate(onboardingCompleted ? ROUTES.HOME : ROUTES.ONBOARDING)
     }, 800)
   }
 

@@ -3,13 +3,29 @@ import { ProgressContext } from './progressContext'
 import {
   mockChallengesData,
   mockUser,
+  mockHomeData,
   dailyMissionRewardTiers,
 } from '../services/mockData'
+import {
+  mockFeaturedRewards,
+  mockPartnerRewards,
+} from '../services/mockClubData'
 import { loadStoredProgress, saveStoredProgress } from '../services/progressStorage'
+import {
+  appendUniqueEvents,
+  createCheckInEvent,
+  createMissionEvent,
+  detectLevelUp,
+  detectNewRewardUnlocks,
+  getUnlockableRewardIds,
+} from '../utils/activityHistory'
+import { getLevelFromXp } from '../utils/levelUtils'
 
 const BASE_XP = mockChallengesData.hero.level.currentXp
 const BASE_POINTS = mockUser.auryaPoints
 const DAILY_CHALLENGE_TEMPLATES = mockChallengesData.dailyChallenges
+const REWARDS_CATALOG = [...mockPartnerRewards, ...mockFeaturedRewards]
+const CURRENT_STREAK = mockHomeData.streak.days
 
 function buildInitialDailyMissions() {
   return DAILY_CHALLENGE_TEMPLATES.map((challenge) => ({
@@ -36,13 +52,15 @@ function mergeDailyMissions(storedMissions) {
 }
 
 function createInitialState() {
-  const stored = loadStoredProgress()
+  const stored = loadStoredProgress(REWARDS_CATALOG)
 
   if (stored) {
     return {
       xp: stored.xp,
       auryaPoints: stored.auryaPoints,
       dailyMissions: mergeDailyMissions(stored.dailyMissions),
+      activityHistory: stored.activityHistory,
+      unlockedRewardIds: stored.unlockedRewardIds,
     }
   }
 
@@ -50,6 +68,8 @@ function createInitialState() {
     xp: BASE_XP,
     auryaPoints: BASE_POINTS,
     dailyMissions: buildInitialDailyMissions(),
+    activityHistory: [],
+    unlockedRewardIds: getUnlockableRewardIds(BASE_XP, BASE_POINTS, REWARDS_CATALOG),
   }
 }
 
@@ -83,6 +103,27 @@ export function ProgressProvider({ children }) {
         return current
       }
 
+      const prevXp = current.xp
+      const prevPoints = current.auryaPoints
+      const nextXp = prevXp + template.xp
+      const nextPoints = prevPoints + template.points
+
+      const newEvents = [createMissionEvent(missionId, template)]
+
+      const levelEvent = detectLevelUp(prevXp, nextXp)
+      if (levelEvent) newEvents.push(levelEvent)
+
+      const { events: rewardEvents, unlockedRewardIds } = detectNewRewardUnlocks(
+        prevPoints,
+        nextPoints,
+        prevXp,
+        nextXp,
+        REWARDS_CATALOG,
+        current.unlockedRewardIds,
+      )
+
+      newEvents.push(...rewardEvents)
+
       rewardGranted = {
         missionId,
         xp: template.xp,
@@ -90,13 +131,15 @@ export function ProgressProvider({ children }) {
       }
 
       return {
-        xp: current.xp + template.xp,
-        auryaPoints: current.auryaPoints + template.points,
+        xp: nextXp,
+        auryaPoints: nextPoints,
         dailyMissions: current.dailyMissions.map((item) =>
           item.id === missionId
             ? { ...item, completed: true, rewarded: true }
             : item,
         ),
+        activityHistory: appendUniqueEvents(current.activityHistory, newEvents),
+        unlockedRewardIds,
       }
     })
 
@@ -107,6 +150,22 @@ export function ProgressProvider({ children }) {
 
     return { success: false }
   }, [])
+
+  const recordCheckInActivity = useCallback((checkIn) => {
+    if (!checkIn) return false
+
+    setProgress((current) => ({
+      ...current,
+      activityHistory: appendUniqueEvents(
+        current.activityHistory,
+        [createCheckInEvent(checkIn)],
+      ),
+    }))
+
+    return true
+  }, [])
+
+  const level = useMemo(() => getLevelFromXp(progress.xp), [progress.xp])
 
   const dailyMissionTasks = useMemo(
     () => progress.dailyMissions.map((mission) => {
@@ -150,12 +209,16 @@ export function ProgressProvider({ children }) {
     xp: progress.xp,
     auryaPoints: progress.auryaPoints,
     dailyMissions: progress.dailyMissions,
+    activityHistory: progress.activityHistory,
+    currentStreak: CURRENT_STREAK,
+    level,
     dailyMissionTasks,
     completedTodayCount,
     allDailyMissionsComplete,
     nextPendingMission,
     lastReward,
     completeMission,
+    recordCheckInActivity,
     getDailyChallengeStatus,
     getDailyChallenges,
     rewardTiers: dailyMissionRewardTiers,
@@ -163,12 +226,15 @@ export function ProgressProvider({ children }) {
     progress.xp,
     progress.auryaPoints,
     progress.dailyMissions,
+    progress.activityHistory,
+    level,
     dailyMissionTasks,
     completedTodayCount,
     allDailyMissionsComplete,
     nextPendingMission,
     lastReward,
     completeMission,
+    recordCheckInActivity,
     getDailyChallengeStatus,
     getDailyChallenges,
   ])

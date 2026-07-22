@@ -1,6 +1,9 @@
+import { normalizeActivityHistory, getUnlockableRewardIds } from '../utils/activityHistory'
+import { getLevelFromXp } from '../utils/levelUtils'
+
 export const PROGRESS_STORAGE_KEY = 'aurya_progress_v1'
 
-export function loadStoredProgress() {
+export function loadStoredProgress(rewardsCatalog = []) {
   try {
     const raw = localStorage.getItem(PROGRESS_STORAGE_KEY)
     if (!raw) return null
@@ -15,9 +18,16 @@ export function loadStoredProgress() {
       return null
     }
 
+    const xp = parsed.xp
+    const auryaPoints = parsed.auryaPoints
+    const activityHistory = normalizeActivityHistory(parsed.activityHistory)
+    const unlockedRewardIds = Array.isArray(parsed.unlockedRewardIds)
+      ? parsed.unlockedRewardIds.filter((id) => typeof id === 'string')
+      : getUnlockableRewardIds(xp, auryaPoints, rewardsCatalog)
+
     return {
-      xp: parsed.xp,
-      auryaPoints: parsed.auryaPoints,
+      xp,
+      auryaPoints,
       dailyMissions: parsed.dailyMissions.filter(
         (mission) => mission && typeof mission.id === 'string',
       ).map((mission) => ({
@@ -25,6 +35,8 @@ export function loadStoredProgress() {
         completed: Boolean(mission.completed),
         rewarded: Boolean(mission.rewarded),
       })),
+      activityHistory,
+      unlockedRewardIds,
     }
   } catch {
     return null
@@ -37,6 +49,8 @@ export function saveStoredProgress(state) {
       xp: state.xp,
       auryaPoints: state.auryaPoints,
       dailyMissions: state.dailyMissions,
+      activityHistory: state.activityHistory ?? [],
+      unlockedRewardIds: state.unlockedRewardIds ?? [],
     }))
   } catch {
     // Ignore quota or privacy errors
@@ -50,3 +64,5 @@ export function clearStoredProgress() {
     // Ignore storage errors
   }
 }
+
+export { getLevelFromXp }

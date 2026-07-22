@@ -1,0 +1,193 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { UserProfileContext } from './userProfileContext'
+import {
+  createEmptyProfile,
+  loadStoredProfile,
+  normalizeProfileName,
+  saveStoredProfile,
+} from '../services/profileStorage'
+import {
+  calculateAuryaIndex,
+  calculateDailyIndex,
+  calculateUpdatedAuryaIndex,
+  INDEX_MIN,
+} from '../utils/auryaIndex'
+import { getLocalDateString } from '../utils/dateUtils'
+
+function createInitialProfile() {
+  return loadStoredProfile() ?? createEmptyProfile()
+}
+
+function createOnboardingHistoryEntry(index, createdAt) {
+  const date = getLocalDateString(new Date(createdAt))
+  return {
+    date,
+    value: index,
+    source: 'onboarding',
+    createdAt,
+  }
+}
+
+function buildCheckInRecord(current, answers) {
+  const today = getLocalDateString()
+  if (current.lastCheckInDate === today) return null
+
+  const dailyIndex = calculateDailyIndex(answers)
+  if (dailyIndex == null) return null
+
+  const previousIndex = current.auryaIndex ?? INDEX_MIN
+  const resultingIndex = calculateUpdatedAuryaIndex(previousIndex, dailyIndex)
+  const now = new Date().toISOString()
+
+  const checkIn = {
+    id: `checkin-${today}`,
+    date: today,
+    answers,
+    dailyIndex,
+    previousIndex,
+    resultingIndex,
+    createdAt: now,
+  }
+
+  const hasHistoryForToday = current.auryaIndexHistory.some(
+    (entry) => entry.date === today && entry.source === 'daily_check_in',
+  )
+
+  return {
+    checkIn,
+    profile: {
+      ...current,
+      auryaIndex: resultingIndex,
+      lastCheckInDate: today,
+      dailyCheckIns: [...current.dailyCheckIns, checkIn],
+      auryaIndexHistory: hasHistoryForToday
+        ? current.auryaIndexHistory
+        : [
+          ...current.auryaIndexHistory,
+          {
+            date: today,
+            value: resultingIndex,
+            source: 'daily_check_in',
+            createdAt: now,
+          },
+        ],
+      updatedAt: now,
+    },
+  }
+}
+
+export function UserProfileProvider({ children }) {
+  const [profile, setProfile] = useState(createInitialProfile)
+
+  useEffect(() => {
+    saveStoredProfile(profile)
+  }, [profile])
+
+  const updateProfile = useCallback((updates) => {
+    setProfile((current) => ({
+      ...current,
+      ...updates,
+      updatedAt: new Date().toISOString(),
+    }))
+  }, [])
+
+  const setName = useCallback((name) => {
+    updateProfile({ name: normalizeProfileName(name) })
+  }, [updateProfile])
+
+  const toggleEvolutionArea = useCallback((areaId) => {
+    setProfile((current) => {
+      const exists = current.evolutionAreas.includes(areaId)
+      return {
+        ...current,
+        evolutionAreas: exists
+          ? current.evolutionAreas.filter((id) => id !== areaId)
+          : [...current.evolutionAreas, areaId],
+        updatedAt: new Date().toISOString(),
+      }
+    })
+  }, [])
+
+  const setAssessmentValue = useCallback((key, value) => {
+    setProfile((current) => ({
+      ...current,
+      selfAssessment: {
+        ...current.selfAssessment,
+        [key]: value,
+      },
+      updatedAt: new Date().toISOString(),
+    }))
+  }, [])
+
+  const completeOnboarding = useCallback(() => {
+    setProfile((current) => {
+      const auryaIndex = calculateAuryaIndex(current.selfAssessment)
+      const now = new Date().toISOString()
+      const history = current.auryaIndexHistory.length > 0
+        ? current.auryaIndexHistory
+        : (auryaIndex != null ? [createOnboardingHistoryEntry(auryaIndex, now)] : [])
+
+      return {
+        ...current,
+        name: normalizeProfileName(current.name),
+        auryaIndex,
+        onboardingCompleted: true,
+        createdAt: current.createdAt ?? now,
+        updatedAt: now,
+        auryaIndexHistory: history,
+      }
+    })
+  }, [])
+
+  const hasCompletedTodayCheckIn = useCallback(() => {
+    const today = getLocalDateString()
+    return profile.lastCheckInDate === today
+  }, [profile.lastCheckInDate])
+
+  const getLatestCheckIn = useCallback(() => {
+    if (profile.dailyCheckIns.length === 0) return null
+    return profile.dailyCheckIns[profile.dailyCheckIns.length - 1]
+  }, [profile.dailyCheckIns])
+
+  const completeDailyCheckIn = useCallback((answers) => {
+    let checkIn = null
+
+    setProfile((current) => {
+      const built = buildCheckInRecord(current, answers)
+      if (!built) return current
+      checkIn = built.checkIn
+      return built.profile
+    })
+
+    return checkIn
+  }, [])
+
+  const value = useMemo(() => ({
+    profile,
+    onboardingCompleted: profile.onboardingCompleted,
+    updateProfile,
+    setName,
+    toggleEvolutionArea,
+    setAssessmentValue,
+    completeOnboarding,
+    hasCompletedTodayCheckIn,
+    getLatestCheckIn,
+    completeDailyCheckIn,
+  }), [
+    profile,
+    updateProfile,
+    setName,
+    toggleEvolutionArea,
+    setAssessmentValue,
+    completeOnboarding,
+    hasCompletedTodayCheckIn,
+    getLatestCheckIn,
+    completeDailyCheckIn,
+  ])
+
+  return (
+    <UserProfileContext.Provider value={value}>
+      {children}
+    </UserProfileContext.Provider>
+  )
+}

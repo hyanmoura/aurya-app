@@ -2,22 +2,39 @@ import { Link } from 'react-router-dom'
 import AppLayout from '../../components/layout/AppLayout'
 import WellnessCard from '../../components/cards/WellnessCard'
 import MissionCard from '../../components/cards/MissionCard'
+import CheckInCard from '../../components/home/CheckInCard'
 import Text from '../../components/ui/Text'
 import Heading from '../../components/ui/Heading'
 import Avatar from '../../components/ui/Avatar'
 import { useAuth } from '../../hooks/useAuth'
 import useProgress from '../../hooks/useProgress'
+import useUserProfile from '../../hooks/useUserProfile'
 import { mockHomeData } from '../../services/mockData'
+import { getIndexMessage, getIndexDeltaLabel } from '../../utils/auryaIndex'
+import { getFirstName, getTimeGreeting } from '../../utils/greeting'
 import { ROUTES } from '../../utils/constants'
 import './Home.css'
 
 export default function Home() {
   const { user } = useAuth()
   const {
-    auryaIndex,
-    evolutionMessage,
-    streak,
-  } = mockHomeData
+    profile,
+    hasCompletedTodayCheckIn,
+    getLatestCheckIn,
+  } = useUserProfile()
+  const { streak } = mockHomeData
+
+  const displayName = profile.onboardingCompleted
+    ? getFirstName(profile.name)
+    : getFirstName(user?.name)
+  const greeting = getTimeGreeting()
+  const auryaIndex = profile.auryaIndex ?? mockHomeData.auryaIndex
+  const evolutionMessage = profile.auryaIndex != null
+    ? getIndexMessage(profile.auryaIndex)
+    : mockHomeData.evolutionMessage
+  const checkInCompleted = hasCompletedTodayCheckIn()
+  const latestCheckIn = getLatestCheckIn()
+  const indexDelta = checkInCompleted ? getIndexDeltaLabel(latestCheckIn) : null
   const {
     auryaPoints,
     dailyMissionTasks,
@@ -29,13 +46,13 @@ export default function Home() {
       <div className="home motion-stagger">
         <header className="home__greeting">
           <div>
-            <Text variant="overline" color="muted">Bom dia</Text>
-            <Heading level={2}>{user?.name?.split(' ')[0] || 'Visitante'}</Heading>
+            <Text variant="overline" color="muted">{greeting}</Text>
+            <Heading level={2}>{displayName}</Heading>
             <Text variant="caption" color="gold" className="home__streak">
               {streak.days} dias de sequência
             </Text>
           </div>
-          <Avatar name={user?.name} size="md" />
+          <Avatar name={profile.name || user?.name} size="md" />
         </header>
 
         <section className="home__section home__section--index">
@@ -43,9 +60,18 @@ export default function Home() {
             score={auryaIndex}
             label="Índice Aurya"
             message={evolutionMessage}
+            delta={indexDelta}
             compact
             home
             animate
+          />
+        </section>
+
+        <section className="home__section home__section--checkin">
+          <CheckInCard
+            completed={checkInCompleted}
+            auryaIndex={auryaIndex}
+            latestCheckIn={latestCheckIn}
           />
         </section>
 

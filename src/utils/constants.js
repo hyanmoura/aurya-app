@@ -4,6 +4,8 @@ export const APP_TAGLINE = 'Saúde & Estética Avançada'
 export const ROUTES = {
   SPLASH: '/',
   LOGIN: '/login',
+  ONBOARDING: '/onboarding',
+  CHECK_IN: '/check-in',
   HOME: '/home',
   JOURNEY: '/journey',
   SHOP: '/shop',

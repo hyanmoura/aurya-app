@@ -9,6 +9,7 @@ export default function WellnessCard({
   score,
   label = 'Índice Aurya',
   message = 'Sua evolução está excelente.',
+  delta = null,
   level,
   compact = false,
   home = false,
@@ -30,6 +31,12 @@ export default function WellnessCard({
       <Text variant="overline" color="muted" className="wellness-card__label">
         {label}
       </Text>
+
+      {delta && (
+        <Text variant="caption" color="muted" className="wellness-card__delta">
+          {delta}
+        </Text>
+      )}
 
       <div className="wellness-card__ring-wrapper">
         <svg

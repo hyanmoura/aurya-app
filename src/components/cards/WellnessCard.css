@@ -11,6 +11,12 @@
   letter-spacing: 0.14em;
 }
 
+.wellness-card__delta {
+  margin-top: calc(var(--space-sm) * -1);
+  margin-bottom: var(--space-sm);
+  letter-spacing: 0.02em;
+}
+
 .wellness-card__ring-wrapper {
   position: relative;
   width: 200px;
@@ -136,8 +142,12 @@
 }
 
 .wellness-card--home .wellness-card__label {
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-xs);
   letter-spacing: 0.12em;
+}
+
+.wellness-card--home .wellness-card__delta {
+  margin-bottom: var(--space-xs);
 }
 
 .wellness-card--home .wellness-card__ring-wrapper {

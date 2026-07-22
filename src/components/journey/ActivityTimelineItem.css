@@ -1,0 +1,80 @@
+.activity-item {
+  display: flex;
+  gap: var(--space-base);
+}
+
+.activity-item__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 36px;
+  flex-shrink: 0;
+}
+
+.activity-item__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-gold-subtle);
+  color: var(--color-gold-dark);
+}
+
+.activity-item__line {
+  flex: 1;
+  width: 1px;
+  min-height: 24px;
+  margin: var(--space-sm) 0;
+  background-color: var(--color-border-light);
+}
+
+.activity-item__content {
+  flex: 1;
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+.activity-item--last .activity-item__content {
+  margin-bottom: 0;
+}
+
+.activity-item__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.activity-item__description {
+  font-size: 1rem !important;
+  line-height: 1.45 !important;
+  font-weight: 400 !important;
+  font-family: var(--font-body) !important;
+  color: var(--color-text-secondary) !important;
+  margin-bottom: var(--space-sm);
+}
+
+.activity-item__reward {
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .activity-item__content {
+    transition:
+      transform var(--motion-duration-fast) var(--motion-ease),
+      box-shadow var(--motion-duration-fast) var(--motion-ease);
+  }
+
+  .activity-item__content:hover {
+    transform: scale(1.005);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-item__content:hover {
+    transform: none;
+  }
+}

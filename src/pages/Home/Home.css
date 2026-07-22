@@ -21,6 +21,10 @@
 }
 
 .home__section--index {
+  margin-bottom: var(--space-md);
+}
+
+.home__section--checkin {
   margin-bottom: var(--space-lg);
 }
 
