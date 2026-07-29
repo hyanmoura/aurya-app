@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Button from '../../components/ui/Button'
 import Text from '../../components/ui/Text'
 import Heading from '../../components/ui/Heading'
+import { PhotoUploader } from '../../components/memories'
 import useUserProfile from '../../hooks/useUserProfile'
 import useProgress from '../../hooks/useProgress'
 import {
@@ -30,28 +31,62 @@ export default function CheckIn() {
     profile,
     hasCompletedTodayCheckIn,
     completeDailyCheckIn,
+    attachCheckInPhoto,
   } = useUserProfile()
-  const { recordCheckInActivity, recordStreakMilestones } = useProgress()
+  const { recordCheckInActivity, recordStreakMilestones, completedTodayCount } = useProgress()
 
   const alreadyCompleted = hasCompletedTodayCheckIn()
   const [answers, setAnswers] = useState(EMPTY_ANSWERS)
   const [result, setResult] = useState(null)
+  const [photoFile, setPhotoFile] = useState(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const photoPreviewUrl = useMemo(() => {
+    if (!photoFile) return null
+    return URL.createObjectURL(photoFile)
+  }, [photoFile])
+
+  useEffect(() => () => {
+    if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl)
+  }, [photoPreviewUrl])
 
   const canSubmit = useMemo(() => isCheckInComplete(answers), [answers])
+
+  const handlePhotoSelect = (file) => {
+    setPhotoFile(file)
+  }
+
+  const handlePhotoRemove = () => {
+    setPhotoFile(null)
+  }
 
   const handleAnswer = (key, value) => {
     setAnswers((current) => ({ ...current, [key]: value }))
   }
 
-  const handleSubmit = () => {
-    if (!canSubmit || alreadyCompleted) return
+  const handleSubmit = async () => {
+    if (!canSubmit || alreadyCompleted || isSubmitting) return
 
-    const payload = completeDailyCheckIn(answers)
-    if (!payload) return
+    setIsSubmitting(true)
 
-    recordCheckInActivity(payload.checkIn)
-    recordStreakMilestones(payload.streakResult.newMilestones)
-    setResult(payload.checkIn)
+    try {
+      const payload = completeDailyCheckIn(answers)
+      if (!payload) return
+
+      if (photoFile) {
+        await attachCheckInPhoto(payload.checkIn.id, photoFile, {
+          auryaIndex: payload.checkIn.resultingIndex,
+          streak: payload.streakResult.streak.currentStreak,
+          missionCount: completedTodayCount,
+        })
+      }
+
+      recordCheckInActivity(payload.checkIn)
+      recordStreakMilestones(payload.streakResult.newMilestones)
+      setResult(payload.checkIn)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   if (alreadyCompleted && !result) {
@@ -159,14 +194,21 @@ export default function CheckIn() {
           ))}
         </div>
 
+        <PhotoUploader
+          previewUrl={photoPreviewUrl}
+          onSelect={handlePhotoSelect}
+          onRemove={handlePhotoRemove}
+          disabled={isSubmitting}
+        />
+
         <Button
           fullWidth
           size="lg"
           className="check-in__cta"
-          disabled={!canSubmit}
+          disabled={!canSubmit || isSubmitting}
           onClick={handleSubmit}
         >
-          Concluir meu momento
+          {isSubmitting ? 'Salvando…' : 'Concluir meu momento'}
         </Button>
       </div>
     </div>

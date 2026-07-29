@@ -8,6 +8,7 @@ import Onboarding from '../../pages/Onboarding'
 import CheckIn from '../../pages/CheckIn'
 import Home from '../../pages/Home'
 import Journey from '../../pages/Journey'
+import Evolution from '../../pages/Evolution'
 import Shop from '../../pages/Shop'
 import Profile from '../../pages/Profile'
 import Challenges from '../../pages/Challenges'
@@ -62,6 +63,15 @@ export default function AnimatedRoutes() {
           element={
             <ProtectedRoute>
               <Journey />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path={ROUTES.EVOLUTION}
+          element={
+            <ProtectedRoute>
+              <Evolution />
             </ProtectedRoute>
           }
         />

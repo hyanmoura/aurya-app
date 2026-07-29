@@ -8,6 +8,7 @@ export const ROUTES = {
   CHECK_IN: '/check-in',
   HOME: '/home',
   JOURNEY: '/journey',
+  EVOLUTION: '/evolution',
   SHOP: '/shop',
   PROFILE: '/profile',
   CHALLENGES: '/challenges',

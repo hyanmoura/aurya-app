@@ -17,6 +17,12 @@ import {
   calculateUpdatedAuryaIndex,
   INDEX_MIN,
 } from '../utils/auryaIndex'
+import { savePhotoBlob } from '../services/memoryPhotoStorage'
+import {
+  createCheckInPhotoRef,
+  createEmptyMemoryRecord,
+  createMemoryId,
+} from '../utils/memoryUtils'
 import { getLocalDateString } from '../utils/dateUtils'
 
 function createInitialProfile() {
@@ -188,6 +194,44 @@ export function UserProfileProvider({ children }) {
     return payload
   }, [])
 
+  const attachCheckInPhoto = useCallback(async (checkInId, imageFile, snapshot) => {
+    const memoryId = createMemoryId()
+    const createdAt = new Date().toISOString()
+
+    await savePhotoBlob(memoryId, imageFile)
+
+    let attached = false
+
+    setProfile((current) => {
+      const checkIn = current.dailyCheckIns.find((item) => item.id === checkInId)
+      if (!checkIn || checkIn.photo) return current
+
+      const memory = createEmptyMemoryRecord({
+        id: memoryId,
+        checkInId,
+        date: checkIn.date,
+        createdAt,
+        auryaIndex: snapshot.auryaIndex,
+        streak: snapshot.streak,
+        missionCount: snapshot.missionCount,
+      })
+
+      const photo = createCheckInPhotoRef(memoryId, createdAt)
+      attached = true
+
+      return {
+        ...current,
+        dailyCheckIns: current.dailyCheckIns.map((item) =>
+          item.id === checkInId ? { ...item, photo } : item,
+        ),
+        memories: [...(current.memories ?? []), memory],
+        updatedAt: createdAt,
+      }
+    })
+
+    return attached
+  }, [])
+
   const streak = useMemo(() => extractStreakFromProfile(profile), [profile])
 
   const value = useMemo(() => ({
@@ -202,6 +246,7 @@ export function UserProfileProvider({ children }) {
     hasCompletedTodayCheckIn,
     getLatestCheckIn,
     completeDailyCheckIn,
+    attachCheckInPhoto,
     recordStreakActivity,
   }), [
     profile,
@@ -214,6 +259,7 @@ export function UserProfileProvider({ children }) {
     hasCompletedTodayCheckIn,
     getLatestCheckIn,
     completeDailyCheckIn,
+    attachCheckInPhoto,
     recordStreakActivity,
   ])
 

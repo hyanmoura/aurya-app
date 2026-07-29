@@ -1,0 +1,34 @@
+.evolution {
+  padding: 0 var(--layout-page-padding) var(--space-3xl);
+}
+
+.evolution__hero {
+  padding: var(--space-2xl) 0 var(--space-xl);
+}
+
+.evolution__subtitle {
+  margin-top: var(--space-sm);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  max-width: 320px;
+}
+
+.evolution__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.evolution__section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.evolution__chapters,
+.evolution__memories {
+  padding: var(--card-padding);
+}

@@ -1,0 +1,30 @@
+.time-memory {
+  padding: var(--card-padding);
+  display: flex;
+  gap: var(--space-lg);
+  align-items: flex-start;
+  border-color: var(--color-gold-subtle);
+  background: linear-gradient(
+    135deg,
+    var(--color-surface) 0%,
+    var(--color-off-white) 100%
+  );
+}
+
+.time-memory__icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-gold-subtle);
+  color: var(--color-gold);
+}
+
+.time-memory__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}

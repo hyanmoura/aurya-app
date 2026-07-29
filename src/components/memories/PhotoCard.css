@@ -1,0 +1,56 @@
+.photo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: center;
+  transition: transform var(--motion-duration-fast) var(--motion-ease);
+}
+
+.photo-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-gold-subtle);
+  border-radius: var(--radius-md);
+}
+
+.photo-card:hover .photo-card__frame {
+  border-color: var(--color-gold-subtle);
+}
+
+.photo-card__day {
+  letter-spacing: 0.04em;
+}
+
+.photo-card__frame {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--motion-duration-fast) var(--motion-ease);
+}
+
+.photo-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-card__placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-card {
+    transition: none;
+  }
+}

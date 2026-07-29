@@ -1,4 +1,5 @@
 import { getLocalDateString } from '../utils/dateUtils'
+import { normalizeCheckInPhoto, normalizeMemories } from '../utils/memoryUtils'
 import {
   createEmptyStreakState,
   extractStreakFromProfile,
@@ -26,6 +27,7 @@ export function createEmptyProfile() {
     updatedAt: null,
     lastCheckInDate: null,
     dailyCheckIns: [],
+    memories: [],
     auryaIndexHistory: [],
     ...createEmptyStreakState(),
   }
@@ -62,6 +64,8 @@ function normalizeDailyCheckIns(raw) {
       const answers = normalizeCheckInAnswers(item.answers)
       if (!answers) return null
 
+      const photo = normalizeCheckInPhoto(item.photo)
+
       return {
         id: typeof item.id === 'string' ? item.id : `checkin-${item.date}`,
         date: item.date,
@@ -70,6 +74,7 @@ function normalizeDailyCheckIns(raw) {
         previousIndex: typeof item.previousIndex === 'number' ? item.previousIndex : null,
         resultingIndex: typeof item.resultingIndex === 'number' ? item.resultingIndex : null,
         createdAt: typeof item.createdAt === 'string' ? item.createdAt : new Date().toISOString(),
+        photo,
       }
     })
     .filter(Boolean)
@@ -139,6 +144,7 @@ export function loadStoredProfile() {
       updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : null,
       lastCheckInDate: typeof parsed.lastCheckInDate === 'string' ? parsed.lastCheckInDate : null,
       dailyCheckIns: normalizeDailyCheckIns(parsed.dailyCheckIns),
+      memories: normalizeMemories(parsed.memories),
       auryaIndexHistory: normalizeIndexHistory(parsed.auryaIndexHistory),
       ...reconcileStreakOnLoad(extractStreakFromProfile(parsed)),
     }

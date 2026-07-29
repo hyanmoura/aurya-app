@@ -44,6 +44,9 @@ export default function Journey() {
           <Text variant="body" color="secondary" className="journey__subtitle">
             Cada escolha de cuidado constrói uma nova versão de você.
           </Text>
+          <Link to={ROUTES.EVOLUTION} className="journey__evolution-link">
+            Ver minha evolução
+          </Link>
         </header>
 
         <div className="journey__body motion-stagger">

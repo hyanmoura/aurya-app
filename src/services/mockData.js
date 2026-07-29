@@ -147,6 +147,7 @@ export const mockProducts = [
 
 export const mockProfileMenu = [
   { id: '0', label: 'Clube Aurya', icon: 'club', route: '/club' },
+  { id: 'evolution', label: 'Minha Evolução', icon: 'history', route: '/evolution' },
   { id: '1', label: 'Dados Pessoais', icon: 'user' },
   { id: '2', label: 'Meus Protocolos', icon: 'protocol' },
   { id: '3', label: 'Histórico de Experiências', icon: 'history' },

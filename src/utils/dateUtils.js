@@ -18,3 +18,34 @@ export function formatDisplayDate(dateStr) {
     year: 'numeric',
   })
 }
+
+export function parseDateString(dateStr) {
+  const [year, month, day] = dateStr.split('-').map(Number)
+  return new Date(year, month - 1, day)
+}
+
+export function daysBetween(startDateStr, endDateStr) {
+  if (!startDateStr || !endDateStr) return 0
+  const start = parseDateString(startDateStr)
+  const end = parseDateString(endDateStr)
+  const diffMs = end.getTime() - start.getTime()
+  return Math.floor(diffMs / 86400000)
+}
+
+export function addDaysToDateString(dateStr, days) {
+  const date = parseDateString(dateStr)
+  date.setDate(date.getDate() + days)
+  return getLocalDateString(date)
+}
+
+export function getWeekIdentifier(dateStr = getLocalDateString()) {
+  const date = parseDateString(dateStr)
+  const dayOfWeek = (date.getDay() + 6) % 7
+  const thursday = new Date(date)
+  thursday.setDate(date.getDate() - dayOfWeek + 3)
+  const yearStart = new Date(thursday.getFullYear(), 0, 1)
+  const weekNumber = 1 + Math.round(
+    ((thursday.getTime() - yearStart.getTime()) / 86400000 - 3 + yearStart.getDay()) / 7,
+  )
+  return `${thursday.getFullYear()}-W${String(weekNumber).padStart(2, '0')}`
+}
